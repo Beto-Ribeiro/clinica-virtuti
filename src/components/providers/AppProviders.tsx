@@ -1,7 +1,12 @@
 "use client";
 
-import React, { createContext, useCallback, useMemo, useSyncExternalStore } from "react";
-import { MotionConfig } from "motion/react";
+import React, {
+  createContext,
+  useCallback,
+  useEffect,
+  useMemo,
+  useSyncExternalStore,
+} from "react";
 
 export type ThemeMode = "light" | "dark";
 
@@ -58,6 +63,31 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     () => false
   );
 
+  useEffect(() => {
+    const elements = Array.from(document.querySelectorAll("[data-reveal]"));
+    if (elements.length === 0) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      elements.forEach((el) => el.setAttribute("data-reveal", "visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.setAttribute("data-reveal", "visible");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   const setTheme = useCallback((next: ThemeMode) => {
     if (next === "dark") {
       document.documentElement.setAttribute("data-theme", "dark");
@@ -87,8 +117,6 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <ThemeContext.Provider value={value}>
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
 }

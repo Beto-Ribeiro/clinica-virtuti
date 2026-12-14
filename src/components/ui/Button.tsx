@@ -1,9 +1,5 @@
-"use client";
-
 import React from "react";
-import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { DURATION, EASE_PREMIUM } from "@/lib/motion";
 
 type ButtonVariant = "primary" | "secondary" | "ghost";
 
@@ -50,7 +46,7 @@ export function Button(props: ButtonProps) {
   const baseClass = [
     "group inline-flex items-center justify-center gap-2 rounded-full",
     "min-h-[48px] px-5 py-3 text-[0.9375rem] font-medium tracking-[-0.01em]",
-    "surface-transition cursor-pointer select-none",
+    "surface-transition active:scale-[0.985] cursor-pointer select-none",
     fullWidthMobile ? "w-full sm:w-auto" : "",
     variantStyles[variant],
     className,
@@ -78,29 +74,25 @@ export function Button(props: ButtonProps) {
       keyof BaseProps
     >;
     return (
-      <motion.a
+      <a
         href={href}
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
-        whileTap={{ scale: 0.985 }}
-        transition={{ duration: DURATION.quick, ease: EASE_PREMIUM }}
         className={baseClass}
-        {...(anchorRest as Record<string, unknown>)}
+        {...anchorRest}
       >
         {content}
-      </motion.a>
+      </a>
     );
   }
 
   return (
-    <motion.button
+    <button
       type={(rest as React.ButtonHTMLAttributes<HTMLButtonElement>).type ?? "button"}
-      whileTap={{ scale: 0.985 }}
-      transition={{ duration: DURATION.quick, ease: EASE_PREMIUM }}
       className={baseClass}
-      {...(rest as Record<string, unknown>)}
+      {...(rest as React.ButtonHTMLAttributes<HTMLButtonElement>)}
     >
       {content}
-    </motion.button>
+    </button>
   );
 }

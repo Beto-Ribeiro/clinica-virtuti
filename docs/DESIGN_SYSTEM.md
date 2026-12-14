@@ -18,8 +18,8 @@ Equilíbrio entre a serenidade sensorial da **Aesop**, o espaço negativo funcio
 ## 4. Motion Design
 
 - Personalidade **Premium** (sem overshoot: `cubic-bezier(0.22, 1, 0.36, 1)`).
-- Durações: `quick` (180ms), `standard` (480ms), `editorial` (720ms).
-- Propriedades exclusivas de GPU (`transform`, `opacity`) e respeito integral a `prefers-reduced-motion` via `<MotionConfig reducedMotion="user">`.
+- Durações: `quick` (180ms), `standard` (380ms), `editorial` (680ms).
+- Arquitetura leve via compositor GPU CSS (`transform`, `opacity`) + `IntersectionObserver` compartilhado, com respeito integral a `prefers-reduced-motion`.
 
 ## 5. Direção de Imagens
 

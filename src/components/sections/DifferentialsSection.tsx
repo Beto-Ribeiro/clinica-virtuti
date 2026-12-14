@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import { VERIFIED_DIFFERENTIALS } from "@/data/clinic";
@@ -10,7 +8,7 @@ export function DifferentialsSection() {
     <section
       id="diferenciais"
       aria-labelledby="diferenciais-titulo"
-      className="section-anchor py-16 sm:py-24"
+      className="section-anchor cv-auto py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-12 sm:space-y-16">
         <Reveal className="max-w-2xl">

@@ -1,10 +1,8 @@
 "use client";
 
 import React from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
-import { DURATION, EASE_PREMIUM } from "@/lib/motion";
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const { theme, mounted, toggleTheme } = useTheme();
@@ -19,31 +17,26 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       title={isDark ? "Tema claro" : "Tema escuro"}
       className={`relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-elevated/80 text-ink-secondary hover:text-ink hover:border-line-strong surface-transition cursor-pointer ${className}`}
     >
-      <AnimatePresence mode="wait" initial={false}>
-        {isDark ? (
-          <motion.span
-            key="sun"
-            initial={{ opacity: 0, rotate: -35, scale: 0.75 }}
-            animate={{ opacity: 1, rotate: 0, scale: 1 }}
-            exit={{ opacity: 0, rotate: 35, scale: 0.75 }}
-            transition={{ duration: DURATION.quick, ease: EASE_PREMIUM }}
-            className="inline-flex"
-          >
-            <Sun size={18} strokeWidth={1.75} aria-hidden="true" />
-          </motion.span>
-        ) : (
-          <motion.span
-            key="moon"
-            initial={{ opacity: 0, rotate: 35, scale: 0.75 }}
-            animate={{ opacity: 1, rotate: 0, scale: 1 }}
-            exit={{ opacity: 0, rotate: -35, scale: 0.75 }}
-            transition={{ duration: DURATION.quick, ease: EASE_PREMIUM }}
-            className="inline-flex"
-          >
-            <Moon size={18} strokeWidth={1.75} aria-hidden="true" />
-          </motion.span>
-        )}
-      </AnimatePresence>
+      <Sun
+        size={18}
+        strokeWidth={1.75}
+        aria-hidden="true"
+        className={`absolute transition-all duration-200 ${
+          isDark
+            ? "opacity-100 scale-100 rotate-0"
+            : "opacity-0 scale-75 -rotate-45 pointer-events-none"
+        }`}
+      />
+      <Moon
+        size={18}
+        strokeWidth={1.75}
+        aria-hidden="true"
+        className={`absolute transition-all duration-200 ${
+          isDark
+            ? "opacity-0 scale-75 rotate-45 pointer-events-none"
+            : "opacity-100 scale-100 rotate-0"
+        }`}
+      />
     </button>
   );
 }

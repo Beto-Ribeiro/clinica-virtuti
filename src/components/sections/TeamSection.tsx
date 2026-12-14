@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { SPECIALISTS } from "@/data/clinic";
@@ -11,7 +9,7 @@ export function TeamSection() {
     <section
       id="equipe"
       aria-labelledby="equipe-titulo"
-      className="section-anchor py-16 sm:py-24 border-t border-line bg-surface/45 surface-transition"
+      className="section-anchor cv-auto py-16 sm:py-24 border-t border-line bg-surface/45 surface-transition"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">

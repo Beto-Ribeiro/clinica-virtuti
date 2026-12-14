@@ -95,3 +95,96 @@
 .section-anchor {
   scroll-margin-top: 5.5rem;
 }
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity var(--duration-editorial) var(--ease-premium),
+    transform var(--duration-editorial) var(--ease-premium);
+  will-change: opacity, transform;
+}
+
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+@keyframes virtutiFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes virtutiSheetIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes virtutiCardIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes virtutiStepIn {
+  from {
+    opacity: 0;
+    transform: translate3d(10px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-in {
+  animation: virtutiFadeIn var(--duration-quick) var(--ease-premium) both;
+}
+
+.animate-sheet-in {
+  animation: virtutiSheetIn var(--duration-standard) var(--ease-premium) both;
+}
+
+.animate-card-in {
+  animation: virtutiCardIn var(--duration-quick) var(--ease-premium) both;
+}
+
+.animate-step-in {
+  animation: virtutiStepIn var(--duration-quick) var(--ease-premium) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-fade-in,
+  .animate-sheet-in,
+  .animate-card-in,
+  .animate-step-in {
+    animation: none;
+  }
+}
