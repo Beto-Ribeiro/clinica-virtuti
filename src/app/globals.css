@@ -4,11 +4,15 @@
 @theme inline {
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
+  --color-surface-warm: var(--bg-surface-warm);
   --color-elevated: var(--bg-elevated);
   --color-subtle: var(--bg-subtle);
+  --color-deep: var(--bg-deep);
   --color-ink: var(--fg-primary);
   --color-ink-secondary: var(--fg-secondary);
   --color-ink-muted: var(--fg-muted);
+  --color-on-deep: var(--fg-on-deep);
+  --color-on-deep-muted: var(--fg-on-deep-muted);
   --color-accent: var(--accent-primary);
   --color-accent-hover: var(--accent-primary-hover);
   --color-accent-fg: var(--accent-primary-fg);
@@ -57,7 +61,7 @@
   :focus-visible {
     outline: 2px solid var(--accent-primary);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 }
 
@@ -71,7 +75,8 @@
     background-color var(--duration-standard) var(--ease-premium),
     border-color var(--duration-standard) var(--ease-premium),
     color var(--duration-standard) var(--ease-premium),
-    box-shadow var(--duration-standard) var(--ease-premium);
+    box-shadow var(--duration-standard) var(--ease-premium),
+    transform var(--duration-quick) var(--ease-premium);
 }
 
 .skip-link {
@@ -101,28 +106,137 @@
   contain-intrinsic-size: auto 720px;
 }
 
+/* Scroll reveal */
 [data-reveal] {
   opacity: 0;
   transform: translate3d(0, 14px, 0);
   transition:
     opacity var(--duration-editorial) var(--ease-premium),
     transform var(--duration-editorial) var(--ease-premium);
-  will-change: opacity, transform;
 }
 
 [data-reveal="visible"] {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  will-change: auto;
 }
 
-@keyframes virtutiFadeIn {
-  from {
+/* Cards flutuantes com microinteração */
+.card-floating {
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration-quick) var(--ease-premium),
+    box-shadow var(--duration-standard) var(--ease-premium),
+    border-color var(--duration-quick) var(--ease-premium);
+}
+
+.card-floating:hover {
+  transform: translate3d(0, -3px, 0);
+  box-shadow: var(--shadow-float);
+}
+
+/* Botão com brilho sutil no hover */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 75%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 650ms var(--ease-premium);
+  pointer-events: none;
+}
+
+.btn-shine:hover::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+/* Efeito moderno de brilho vítreo na foto HD do Hero */
+@keyframes heroSheen {
+  0%, 100% {
+    transform: translate3d(-110%, 0, 0) skewX(-16deg);
     opacity: 0;
   }
-  to {
-    opacity: 1;
+  20% {
+    opacity: 0.45;
   }
+  55% {
+    transform: translate3d(160%, 0, 0) skewX(-16deg);
+    opacity: 0;
+  }
+}
+
+.hero-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-sheen::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  width: 38%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.24),
+    transparent
+  );
+  pointer-events: none;
+  animation: heroSheen 7s var(--ease-premium) 1.5s infinite;
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.float-gentle {
+  animation: floatGentle 5.5s ease-in-out 1.5s infinite;
+}
+
+.float-gentle-delayed {
+  animation: floatGentle 6.2s ease-in-out 1.8s infinite;
+}
+
+/* Carrossel infinito de fotos estilo Bencho */
+@keyframes virtutiMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: virtutiMarquee 38s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Microanimações de entrada */
+@keyframes virtutiFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes virtutiSheetIn {
@@ -139,11 +253,11 @@
 @keyframes virtutiCardIn {
   from {
     opacity: 0;
-    transform: translate3d(0, 8px, 0);
+    transform: translate3d(0, 10px, 0) scale(0.985);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -174,11 +288,39 @@
   animation: virtutiStepIn var(--duration-quick) var(--ease-premium) both;
 }
 
+/* Transição de tema/página via View Transitions API */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scrollbar limpa para carrossel snap */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .hero-sheen::after,
+  .float-gentle,
+  .float-gentle-delayed,
+  .marquee-track {
+    animation: none;
+  }
+
+  .card-floating:hover {
+    transform: none;
   }
 
   .animate-fade-in,

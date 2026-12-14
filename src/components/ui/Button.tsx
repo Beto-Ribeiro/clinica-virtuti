@@ -26,9 +26,9 @@ export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-accent text-accent-fg hover:bg-accent-hover shadow-[var(--shadow-soft)] border border-transparent",
+    "btn-shine bg-accent text-accent-fg hover:bg-accent-hover shadow-[var(--shadow-card)] border border-transparent",
   secondary:
-    "bg-elevated text-ink border border-line-strong hover:bg-surface hover:border-ink/30",
+    "bg-elevated text-ink border border-line-strong hover:bg-surface hover:border-ink/35 shadow-[var(--shadow-soft)]",
   ghost:
     "bg-transparent text-ink-secondary hover:text-ink hover:bg-subtle/60 border border-transparent",
 };
@@ -56,7 +56,7 @@ export function Button(props: ButtonProps) {
 
   const content = (
     <>
-      <span>{children}</span>
+      <span className="inline-flex items-center gap-2">{children}</span>
       {showArrow && (
         <ArrowUpRight
           size={17}

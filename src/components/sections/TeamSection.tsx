@@ -1,5 +1,6 @@
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { MessageCircle } from "lucide-react";
 import { SPECIALISTS } from "@/data/clinic";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { Reveal } from "@/components/ui/Reveal";
@@ -9,82 +10,88 @@ export function TeamSection() {
     <section
       id="equipe"
       aria-labelledby="equipe-titulo"
-      className="section-anchor cv-auto py-16 sm:py-24 border-t border-line bg-surface/45 surface-transition"
+      className="section-anchor cv-auto py-16 sm:py-24 bg-surface border-y border-line-strong surface-transition"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
-          <Reveal className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-warm">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-10 sm:space-y-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <Reveal className="max-w-xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
               Corpo clínico
             </p>
             <h2
               id="equipe-titulo"
-              className="mt-2 font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] font-normal leading-[1.14] text-ink"
+              className="mt-2 font-editorial text-3xl sm:text-4xl lg:text-[2.65rem] font-normal leading-[1.12] text-ink"
             >
-              Profissionais com atuação confirmada na unidade.
+              Especialistas com acompanhamento próximo.
             </h2>
           </Reveal>
-          <p className="text-xs sm:text-[0.8125rem] text-ink-muted max-w-sm">
-            Apresentação tipográfica preservando a veracidade institucional. Não
-            utilizamos retratos artificiais para representar pessoas reais.
+          <p className="text-xs sm:text-sm text-ink-secondary max-w-xs">
+            Nomes confirmados em registros públicos. Fotos ilustrativas nesta
+            versão demo.
           </p>
         </div>
 
-        <div className="divide-y divide-line border-t border-b border-line">
-          {SPECIALISTS.map((member, index) => (
-            <Reveal key={member.id} delay={index * 0.04}>
-              <article className="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-start">
-                <div className="md:col-span-4 space-y-1">
-                  <h3 className="font-editorial text-xl sm:text-2xl font-normal text-ink">
-                    {member.name}
-                  </h3>
-                  <p className="text-sm font-medium text-accent">{member.role}</p>
-                  <p className="text-xs font-mono tracking-tight text-ink-muted pt-0.5">
-                    {member.registration}
-                  </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          {SPECIALISTS.map((member, idx) => (
+            <Reveal key={member.id} delay={idx * 0.04}>
+              <article className="card-floating h-full rounded-[1.5rem] border border-line-strong bg-elevated p-4 sm:p-5 flex items-start gap-4 sm:gap-5">
+                <div className="relative h-28 w-24 sm:h-32 sm:w-28 shrink-0 overflow-hidden rounded-2xl border border-line-strong bg-surface">
+                  <Image
+                    src={member.photo}
+                    alt={member.photoAlt}
+                    fill
+                    sizes="(max-width: 640px) 96px, 112px"
+                    className="object-cover object-top"
+                  />
                 </div>
 
-                <div className="md:col-span-5 space-y-2">
-                  <p className="text-sm text-ink leading-relaxed">
-                    {member.focusAreas}
-                  </p>
-                  <ul className="space-y-1">
-                    {member.education.map((line) => (
-                      <li
-                        key={line}
-                        className="text-xs sm:text-[0.8125rem] text-ink-secondary"
-                      >
-                        {line}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <div className="flex-1 min-w-0 flex flex-col justify-between gap-2.5">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center rounded-full bg-accent-soft px-2.5 py-0.5 text-[11px] font-semibold text-accent">
+                        {member.role}
+                      </span>
+                      <span className="text-[11px] font-medium text-ink-muted">
+                        {member.attendanceMode}
+                      </span>
+                    </div>
 
-                <div className="md:col-span-3 flex flex-row md:flex-col items-center md:items-end justify-between gap-3 pt-1">
-                  <span className="inline-flex rounded-full bg-elevated border border-line px-3 py-1 text-xs text-ink-secondary">
-                    {member.attendanceMode}
-                  </span>
-                  <a
-                    href={buildWhatsAppUrl(
-                      `Olá! Gostaria de verificar horários para ${member.whatsappSubject} na Clínica Virtuti.`
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-ink hover:text-accent transition-colors"
-                  >
-                    <span>Consultar agenda</span>
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
+                    <h3 className="mt-1.5 font-editorial text-xl sm:text-[1.4rem] font-normal text-ink leading-tight">
+                      {member.name}
+                    </h3>
+
+                    <p className="mt-0.5 text-xs font-medium text-ink-muted">
+                      {member.registration}
+                    </p>
+
+                    <p className="mt-2 text-xs sm:text-sm leading-snug text-ink-secondary">
+                      {member.shortBio}
+                    </p>
+                  </div>
+
+                  <div className="pt-1">
+                    <a
+                      href={buildWhatsAppUrl(
+                        `Olá! Gostaria de consultar a agenda de ${member.whatsappSubject} na Clínica Virtuti.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-subtle/80 hover:bg-accent hover:text-accent-fg px-3 py-1.5 text-xs font-semibold text-ink transition-colors"
+                    >
+                      <MessageCircle size={14} aria-hidden="true" />
+                      <span>Consultar agenda</span>
+                    </a>
+                  </div>
                 </div>
               </article>
             </Reveal>
           ))}
         </div>
 
-        <p className="mt-6 text-xs sm:text-[0.8125rem] text-ink-muted">
-          Dados obtidos a partir de registros públicos (CNES, Doctoralia e páginas
-          oficiais dos próprios especialistas). Outros profissionais que atuam no
-          endereço podem ser consultados diretamente pela recepção.
+        <p className="text-xs text-ink-muted leading-relaxed max-w-2xl">
+          Aviso de transparência: retratos gerados por IA em caráter ilustrativo
+          até a inclusão das fotos oficiais da equipe. A disponibilidade de cada
+          especialista é confirmada pela recepção.
         </p>
       </div>
     </section>

@@ -12,69 +12,68 @@ export function FaqSection() {
     <section
       id="duvidas"
       aria-labelledby="duvidas-titulo"
-      className="section-anchor cv-auto py-16 sm:py-24"
+      className="section-anchor cv-auto py-16 sm:py-24 bg-canvas surface-transition"
     >
-      <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        <Reveal className="mb-10 sm:mb-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-warm">
-            Perguntas frequentes
-          </p>
-          <h2
-            id="duvidas-titulo"
-            className="mt-2 font-editorial text-3xl sm:text-4xl font-normal leading-[1.15] text-ink"
-          >
-            Informações práticas antes da visita.
-          </h2>
-        </Reveal>
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          <Reveal className="lg:col-span-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+              Dúvidas comuns
+            </p>
+            <h2
+              id="duvidas-titulo"
+              className="mt-2 font-editorial text-3xl sm:text-4xl lg:text-[2.6rem] font-normal leading-[1.12] text-ink"
+            >
+              Respostas rápidas antes da sua consulta.
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-ink-secondary leading-relaxed">
+              Horários, localização e confirmação direto com nossa equipe.
+            </p>
+          </Reveal>
 
-        <div className="divide-y divide-line border-t border-b border-line">
-          {FAQ_ITEMS.map((item) => {
-            const isOpen = openId === item.id;
-            const panelId = `faq-panel-${item.id}`;
-            const buttonId = `faq-btn-${item.id}`;
-
-            return (
-              <div key={item.id} className="py-1">
-                <h3>
-                  <button
-                    id={buttonId}
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpenId(isOpen ? null : item.id)}
-                    className="flex w-full min-h-[56px] items-center justify-between gap-4 py-4 text-left text-base sm:text-[1.0625rem] font-medium text-ink hover:text-accent transition-colors cursor-pointer"
-                  >
-                    <span>{item.question}</span>
-                    <span
-                      className={`shrink-0 text-ink-muted transition-transform duration-200 ${
-                        isOpen ? "rotate-45" : "rotate-0"
-                      }`}
-                      aria-hidden="true"
-                    >
-                      <Plus size={19} strokeWidth={1.75} />
-                    </span>
-                  </button>
-                </h3>
-
+          <div className="lg:col-span-7 space-y-3">
+            {FAQ_ITEMS.map((item) => {
+              const isOpen = openId === item.id;
+              return (
                 <div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    isOpen
-                      ? "grid-rows-[1fr] opacity-100"
-                      : "grid-rows-[0fr] opacity-0 pointer-events-none"
-                  }`}
+                  key={item.id}
+                  className="card-floating rounded-[1.25rem] border border-line-strong bg-elevated overflow-hidden"
                 >
-                  <div className="overflow-hidden">
-                    <p className="pb-5 pr-8 text-sm sm:text-[0.9375rem] leading-relaxed text-ink-secondary">
-                      {item.answer}
-                    </p>
-                  </div>
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-panel-${item.id}`}
+                      onClick={() => setOpenId(isOpen ? null : item.id)}
+                      className="w-full min-h-[56px] px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
+                    >
+                      <span className="text-sm sm:text-base font-semibold text-ink">
+                        {item.question}
+                      </span>
+                      <span
+                        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface text-ink transition-transform duration-300 ${
+                          isOpen ? "rotate-45 bg-accent text-accent-fg border-accent" : ""
+                        }`}
+                      >
+                        <Plus size={15} aria-hidden="true" />
+                      </span>
+                    </button>
+                  </h3>
+
+                  {isOpen && (
+                    <div
+                      id={`faq-panel-${item.id}`}
+                      className="px-5 sm:px-6 pb-5 animate-fade-in"
+                    >
+                      <p className="text-sm leading-relaxed text-ink-secondary">
+                        {item.answer}
+                      </p>
+                    </div>
+                  )}
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

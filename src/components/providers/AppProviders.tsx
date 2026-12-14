@@ -81,7 +81,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
           }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.06, rootMargin: "0px 0px -20px 0px" }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -89,17 +89,30 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   }, []);
 
   const setTheme = useCallback((next: ThemeMode) => {
-    if (next === "dark") {
-      document.documentElement.setAttribute("data-theme", "dark");
+    const apply = () => {
+      if (next === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      try {
+        window.localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // Ignora erro caso storage esteja restrito
+      }
+      window.dispatchEvent(new Event(THEME_EVENT));
+    };
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const docWithVT = document as Document & {
+      startViewTransition?: (cb: () => void) => void;
+    };
+
+    if (!reduced && typeof docWithVT.startViewTransition === "function") {
+      docWithVT.startViewTransition(apply);
     } else {
-      document.documentElement.removeAttribute("data-theme");
+      apply();
     }
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // Ignora erro caso storage esteja restrito
-    }
-    window.dispatchEvent(new Event(THEME_EVENT));
   }, []);
 
   const toggleTheme = useCallback(() => {

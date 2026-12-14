@@ -1,83 +1,92 @@
 /* ==========================================================================
-   Clínica Virtuti — Design Tokens
-   Arquitetura modular preparada para troca futura de identidade visual.
+   Clínica Virtuti — Design Tokens (Alto Contraste & Minimalismo Vivo)
    Tema padrão inicial: Light Mode.
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* Superfícies */
-  --bg-canvas: #FAF8F4;
-  --bg-surface: #F3EFE8;
+  /* Superfícies com contraste e divisão clara */
+  --bg-canvas: #F6F7F5;
+  --bg-surface: #E8F0EC;
+  --bg-surface-warm: #F4ECE4;
   --bg-elevated: #FFFFFF;
-  --bg-subtle: #EAE4DA;
-  --bg-glass: rgba(250, 248, 244, 0.84);
-  --bg-glass-strong: rgba(250, 248, 244, 0.94);
+  --bg-subtle: #DAE5DF;
+  --bg-deep: #0E2F27;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-glass-strong: rgba(255, 255, 255, 0.94);
 
   /* Tipografia */
-  --fg-primary: #181A18;
-  --fg-secondary: #4E534D;
-  --fg-muted: #666B64;
+  --fg-primary: #101916;
+  --fg-secondary: #3B4A44;
+  --fg-muted: #56655F;
+  --fg-on-deep: #F7FAF8;
+  --fg-on-deep-muted: #B6CEC6;
 
-  /* Acentos da marca */
-  --accent-primary: #213A32;
-  --accent-primary-hover: #172A24;
-  --accent-primary-fg: #FAF8F4;
-  --accent-soft: #E3ECE8;
-  --accent-warm: #85573A;
-  --accent-warm-soft: #F1E8E1;
+  /* Acentos minimalistas vibrantes */
+  --accent-primary: #146352;
+  --accent-primary-hover: #0E4D3F;
+  --accent-primary-fg: #FFFFFF;
+  --accent-soft: #D4ECE4;
+  --accent-warm: #B44F29;
+  --accent-warm-soft: #FBE9E1;
 
-  /* Bordas e linhas estruturais */
-  --border-hairline: rgba(24, 26, 24, 0.09);
-  --border-strong: rgba(24, 26, 24, 0.18);
+  /* Bordas e divisórias definidas */
+  --border-hairline: rgba(16, 25, 22, 0.11);
+  --border-strong: rgba(16, 25, 22, 0.22);
 
-  /* Sombras sutis (sem peso excessivo) */
-  --shadow-soft: 0 1px 2px rgba(24, 26, 24, 0.04), 0 8px 24px -12px rgba(24, 26, 24, 0.08);
-  --shadow-float: 0 4px 20px -4px rgba(24, 26, 24, 0.10), 0 1px 3px rgba(24, 26, 24, 0.05);
-  --shadow-modal: 0 24px 64px -16px rgba(24, 26, 24, 0.22);
+  /* Sombras de cards flutuantes */
+  --shadow-soft: 0 2px 6px rgba(16, 25, 22, 0.05), 0 12px 30px -14px rgba(16, 25, 22, 0.14);
+  --shadow-card: 0 4px 14px -4px rgba(16, 25, 22, 0.08), 0 1px 3px rgba(16, 25, 22, 0.05);
+  --shadow-float: 0 12px 32px -6px rgba(14, 47, 39, 0.20), 0 2px 8px rgba(16, 25, 22, 0.08);
+  --shadow-modal: 0 28px 72px -16px rgba(16, 25, 22, 0.30);
 
-  /* Raios de borda */
-  --radius-sm: 0.625rem;
-  --radius-md: 1rem;
-  --radius-lg: 1.375rem;
-  --radius-xl: 1.875rem;
+  /* Raios */
+  --radius-sm: 0.75rem;
+  --radius-md: 1.125rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
   --radius-pill: 9999px;
 
   /* Transições */
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-quick: 180ms;
-  --duration-standard: 380ms;
-  --duration-editorial: 680ms;
+  --duration-standard: 360ms;
+  --duration-editorial: 620ms;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg-canvas: #111412;
-  --bg-surface: #181C19;
-  --bg-elevated: #202521;
-  --bg-subtle: #282E29;
-  --bg-glass: rgba(17, 20, 18, 0.82);
-  --bg-glass-strong: rgba(24, 28, 25, 0.94);
+  --bg-canvas: #0B1210;
+  --bg-surface: #121E1A;
+  --bg-surface-warm: #191C1A;
+  --bg-elevated: #172621;
+  --bg-subtle: #21342D;
+  --bg-deep: #060B09;
+  --bg-glass: rgba(17, 29, 25, 0.84);
+  --bg-glass-strong: rgba(17, 29, 25, 0.94);
 
-  --fg-primary: #F4F1EA;
-  --fg-secondary: #C6C4BC;
-  --fg-muted: #989B93;
+  --fg-primary: #F4F7F5;
+  --fg-secondary: #C6D2CD;
+  --fg-muted: #93A59E;
+  --fg-on-deep: #F4F7F5;
+  --fg-on-deep-muted: #9DB5AD;
 
-  --accent-primary: #8FB5A3;
-  --accent-primary-hover: #A5C9B8;
-  --accent-primary-fg: #111412;
-  --accent-soft: rgba(143, 181, 163, 0.14);
-  --accent-warm: #D4A586;
-  --accent-warm-soft: rgba(212, 165, 134, 0.14);
+  --accent-primary: #34B395;
+  --accent-primary-hover: #4CC8AA;
+  --accent-primary-fg: #071713;
+  --accent-soft: rgba(52, 179, 149, 0.16);
+  --accent-warm: #E88863;
+  --accent-warm-soft: rgba(232, 136, 99, 0.16);
 
-  --border-hairline: rgba(244, 241, 234, 0.10);
-  --border-strong: rgba(244, 241, 234, 0.20);
+  --border-hairline: rgba(244, 247, 245, 0.12);
+  --border-strong: rgba(244, 247, 245, 0.24);
 
-  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px -12px rgba(0, 0, 0, 0.45);
-  --shadow-float: 0 8px 28px -4px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.30);
-  --shadow-modal: 0 24px 64px -12px rgba(0, 0, 0, 0.72);
+  --shadow-soft: 0 4px 14px rgba(0, 0, 0, 0.35), 0 16px 36px -12px rgba(0, 0, 0, 0.55);
+  --shadow-card: 0 6px 18px -4px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.32);
+  --shadow-float: 0 12px 36px -4px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.40);
+  --shadow-modal: 0 28px 72px -12px rgba(0, 0, 0, 0.80);
 }
 
 @media (prefers-reduced-motion: reduce) {

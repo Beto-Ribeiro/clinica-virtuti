@@ -3,11 +3,13 @@ import React from "react";
 interface BrandMarkProps {
   className?: string;
   showSubtitle?: boolean;
+  inverted?: boolean;
 }
 
 export function BrandMark({
   className = "",
   showSubtitle = false,
+  inverted = false,
 }: BrandMarkProps) {
   return (
     <span
@@ -28,25 +30,33 @@ export function BrandMark({
           width="34"
           height="34"
           rx="9"
-          stroke="currentColor"
-          strokeOpacity="0.18"
-          strokeWidth="1.2"
+          stroke={inverted ? "rgba(255,255,255,0.28)" : "currentColor"}
+          strokeOpacity={inverted ? "1" : "0.22"}
+          strokeWidth="1.3"
         />
         <path
           d="M10.5 11.5L18 25.5L25.5 11.5"
-          stroke="var(--accent-primary)"
-          strokeWidth="2"
+          stroke={inverted ? "#5EC2A6" : "var(--accent-primary)"}
+          strokeWidth="2.1"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="18" cy="10" r="1.4" fill="var(--accent-warm)" />
+        <circle cx="18" cy="10" r="1.45" fill="var(--accent-warm)" />
       </svg>
       <span className="flex flex-col leading-none">
-        <span className="font-editorial text-[1.28rem] sm:text-[1.4rem] font-normal tracking-tight text-ink">
+        <span
+          className={`font-editorial text-[1.28rem] sm:text-[1.4rem] font-normal tracking-tight ${
+            inverted ? "text-on-deep" : "text-ink"
+          }`}
+        >
           Virtuti
         </span>
         {showSubtitle && (
-          <span className="text-[10px] uppercase tracking-[0.16em] text-ink-muted font-medium mt-0.5">
+          <span
+            className={`text-[10px] uppercase tracking-[0.16em] font-medium mt-0.5 ${
+              inverted ? "text-on-deep-muted" : "text-ink-muted"
+            }`}
+          >
             Clínica Multidisciplinar
           </span>
         )}

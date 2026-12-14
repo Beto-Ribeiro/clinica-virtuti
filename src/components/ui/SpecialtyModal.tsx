@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { Check, MessageCircle, Users, X } from "lucide-react";
 import type { SpecialtyItem } from "@/data/clinic";
@@ -40,22 +41,22 @@ export function SpecialtyModal({ specialty, onClose }: SpecialtyModalProps) {
     };
   }, [specialty, onClose]);
 
-  if (!specialty) return null;
+  if (!specialty || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6"
+      className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center p-0 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="specialty-modal-title"
     >
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-ink/40 backdrop-blur-[3px] animate-fade-in"
+        className="fixed inset-0 bg-black/55 backdrop-blur-[3px] animate-fade-in"
       />
 
-      <div className="relative z-10 w-full sm:max-w-xl max-h-[88dvh] overflow-y-auto rounded-t-[1.75rem] sm:rounded-[1.75rem] border border-line bg-elevated text-ink shadow-[var(--shadow-modal)] animate-sheet-in">
-        <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-surface">
+      <div className="relative z-10 w-full sm:max-w-xl max-h-[88dvh] overflow-y-auto rounded-t-[1.75rem] sm:rounded-[1.75rem] border border-line-strong bg-elevated text-ink shadow-[var(--shadow-modal)] animate-sheet-in pb-[env(safe-area-inset-bottom)]">
+        <div className="relative h-36 sm:h-52 w-full overflow-hidden bg-surface">
           <Image
             src={specialty.image}
             alt={specialty.imageAlt}
@@ -63,22 +64,22 @@ export function SpecialtyModal({ specialty, onClose }: SpecialtyModalProps) {
             sizes="(max-width: 640px) 100vw, 576px"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25" />
           <button
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label="Fechar detalhes da especialidade"
-            className="absolute top-4 right-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-canvas/90 text-ink backdrop-blur-md border border-line hover:bg-canvas transition-colors cursor-pointer"
+            className="absolute top-4 right-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-canvas/95 text-ink backdrop-blur-md border border-line-strong hover:bg-canvas transition-colors cursor-pointer"
           >
             <X size={20} strokeWidth={1.8} aria-hidden="true" />
           </button>
-          <span className="absolute bottom-4 left-6 inline-flex items-center rounded-full bg-canvas/90 backdrop-blur-md px-3 py-1 text-xs font-medium text-ink">
+          <span className="absolute bottom-4 left-6 inline-flex items-center rounded-full bg-accent text-accent-fg px-3 py-1 text-xs font-semibold shadow-sm">
             {specialty.categoryLabel}
           </span>
         </div>
 
-        <div className="p-6 sm:p-8 space-y-6">
+        <div className="p-5 sm:p-7 space-y-4">
           <div>
             <h3
               id="specialty-modal-title"
@@ -86,23 +87,23 @@ export function SpecialtyModal({ specialty, onClose }: SpecialtyModalProps) {
             >
               {specialty.name}
             </h3>
-            <p className="mt-3 text-[0.96875rem] leading-relaxed text-ink-secondary">
+            <p className="mt-2.5 text-[0.96875rem] leading-relaxed text-ink-secondary">
               {specialty.fullDescription}
             </p>
           </div>
 
-          <div className="rounded-2xl bg-surface p-4 border border-line">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+          <div className="rounded-2xl bg-surface p-4 border border-line-strong">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">
               Indicado para
             </p>
             <p className="mt-1 text-sm text-ink">{specialty.audience}</p>
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted mb-3">
-              Principais frentes de cuidado
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted mb-2.5">
+              Principais frentes
             </p>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2">
               {specialty.highlights.map((item) => (
                 <li
                   key={item}
@@ -111,7 +112,7 @@ export function SpecialtyModal({ specialty, onClose }: SpecialtyModalProps) {
                   <Check
                     size={16}
                     className="mt-0.5 shrink-0 text-accent"
-                    strokeWidth={2}
+                    strokeWidth={2.2}
                     aria-hidden="true"
                   />
                   <span>{item}</span>
@@ -120,18 +121,18 @@ export function SpecialtyModal({ specialty, onClose }: SpecialtyModalProps) {
             </ul>
           </div>
 
-          <div className="border-t border-line pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="border-t border-line-strong pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-2.5">
               <Users
                 size={17}
-                className="mt-0.5 shrink-0 text-ink-muted"
+                className="mt-0.5 shrink-0 text-accent"
                 aria-hidden="true"
               />
               <div>
                 <p className="text-xs font-medium text-ink-muted">
-                  Profissional com atuação confirmada
+                  Profissional na área
                 </p>
-                <p className="text-sm font-medium text-ink mt-0.5">
+                <p className="text-sm font-semibold text-ink mt-0.5">
                   {specialty.confirmedDoctors.join(" · ")}
                 </p>
               </div>
@@ -139,23 +140,23 @@ export function SpecialtyModal({ specialty, onClose }: SpecialtyModalProps) {
 
             <a
               href={buildWhatsAppUrl(
-                `Olá! Gostaria de consultar horários disponíveis para ${specialty.whatsappPrompt} na Clínica Virtuti.`
+                `Olá! Quero saber sobre horários para ${specialty.whatsappPrompt} na Clínica Virtuti.`
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-accent-fg hover:bg-accent-hover transition-colors shrink-0"
+              className="btn-shine inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-fg hover:bg-accent-hover transition-colors shrink-0"
             >
               <MessageCircle size={17} aria-hidden="true" />
-              <span>Consultar agenda</span>
+              <span>Ver horários</span>
             </a>
           </div>
 
           <p className="text-[11px] text-ink-muted">
-            Imagem conceitual ilustrativa. A disponibilidade de horários e outros
-            profissionais da área é confirmada pela recepção.
+            Imagem ilustrativa. Confirme os horários disponíveis direto com a recepção.
           </p>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

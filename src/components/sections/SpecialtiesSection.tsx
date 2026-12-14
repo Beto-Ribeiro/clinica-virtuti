@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import {
   SPECIALTIES,
@@ -12,118 +13,126 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SpecialtyModal } from "@/components/ui/SpecialtyModal";
 
 export function SpecialtiesSection() {
-  const [selectedCategory, setSelectedCategory] = useState<SpecialtyCategory>("all");
-  const [activeSpecialty, setActiveSpecialty] = useState<SpecialtyItem | null>(null);
+  const [category, setCategory] = useState<SpecialtyCategory>("all");
+  const [selected, setSelected] = useState<SpecialtyItem | null>(null);
 
   const filtered = useMemo(() => {
-    if (selectedCategory === "all") return SPECIALTIES;
-    return SPECIALTIES.filter((item) => item.category === selectedCategory);
-  }, [selectedCategory]);
+    if (category === "all") return SPECIALTIES;
+    return SPECIALTIES.filter((item) => item.category === category);
+  }, [category]);
+
+  const handleCategoryChange = (nextCategory: SpecialtyCategory) => {
+    if (nextCategory === category) return;
+    if (typeof document !== "undefined" && "startViewTransition" in document) {
+      (
+        document as Document & {
+          startViewTransition: (cb: () => void) => void;
+        }
+      ).startViewTransition(() => {
+        setCategory(nextCategory);
+      });
+      return;
+    }
+    setCategory(nextCategory);
+  };
 
   return (
     <section
       id="especialidades"
       aria-labelledby="especialidades-titulo"
-      className="section-anchor py-16 sm:py-24"
+      className="section-anchor cv-auto py-16 sm:py-24 bg-canvas surface-transition"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-8 sm:space-y-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <Reveal className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-warm">
-              Especialidades e serviços
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+              Especialidades
             </p>
             <h2
               id="especialidades-titulo"
-              className="mt-2 font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] font-normal leading-[1.14] text-ink"
+              className="mt-2 font-editorial text-3xl sm:text-4xl lg:text-[2.65rem] font-normal leading-[1.12] text-ink"
             >
-              Oito frentes de cuidado para adultos, crianças e famílias.
+              Escolha a área certa logo no primeiro olhar.
             </h2>
-            <p className="mt-3 text-base text-ink-secondary leading-relaxed">
-              Escolha uma área para ver indicações, profissionais confirmados e
-              como consultar disponibilidade de agenda.
-            </p>
           </Reveal>
 
-          <div
-            role="tablist"
-            aria-label="Filtrar especialidades por categoria"
-            className="flex flex-wrap sm:flex-nowrap shrink-0 gap-1 rounded-2xl sm:rounded-full border border-line bg-surface p-1.5 self-start"
-          >
-            {SPECIALTY_CATEGORIES.map((category) => {
-              const isSelected = selectedCategory === category.id;
-              return (
-                <button
-                  key={category.id}
-                  role="tab"
-                  type="button"
-                  aria-selected={isSelected}
-                  onClick={() => setSelectedCategory(category.id)}
-                  className={`min-h-[40px] px-3.5 py-2 text-xs sm:text-[0.8125rem] font-medium whitespace-nowrap rounded-full transition-colors duration-200 cursor-pointer ${
-                    isSelected
-                      ? "bg-accent text-accent-fg shadow-[var(--shadow-soft)]"
-                      : "text-ink-secondary hover:text-ink"
-                  }`}
-                >
-                  {category.label}
-                </button>
-              );
-            })}
-          </div>
+          <p className="text-sm text-ink-secondary max-w-xs">
+            Toque em qualquer card para ver foco de atendimento e agenda.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {filtered.map((item, idx) => (
-            <article
-              key={`${selectedCategory}-${item.id}`}
-              style={{ animationDelay: `${Math.min(idx * 35, 180)}ms` }}
-              className="animate-card-in group flex flex-col justify-between rounded-[1.375rem] border border-line bg-elevated hover:border-line-strong hover:shadow-[var(--shadow-soft)] surface-transition"
-            >
+        <div
+          role="tablist"
+          aria-label="Filtrar especialidades"
+          className="flex flex-wrap gap-2"
+        >
+          {SPECIALTY_CATEGORIES.map((tab) => {
+            const active = category === tab.id;
+            return (
               <button
+                key={tab.id}
+                role="tab"
+                aria-selected={active}
                 type="button"
-                onClick={() => setActiveSpecialty(item)}
-                className="flex flex-1 flex-col justify-between text-left p-5 sm:p-6 w-full cursor-pointer rounded-[1.375rem]"
+                onClick={() => handleCategoryChange(tab.id)}
+                className={`min-h-[40px] rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                  active
+                    ? "bg-accent text-accent-fg shadow-[var(--shadow-soft)]"
+                    : "border border-line-strong bg-elevated text-ink-secondary hover:text-ink hover:border-accent/40"
+                }`}
               >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          {filtered.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setSelected(item)}
+              className="card-floating group animate-card-in flex flex-col overflow-hidden rounded-[1.25rem] sm:rounded-[1.5rem] border border-line-strong bg-elevated text-left cursor-pointer"
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface">
+                <Image
+                  src={item.image}
+                  alt={item.imageAlt}
+                  fill
+                  sizes="(max-width: 640px) 46vw, (max-width: 1024px) 44vw, 270px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="absolute top-2.5 left-2.5 inline-flex items-center rounded-full border border-line-strong bg-[var(--bg-glass-strong)] backdrop-blur-md px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-ink shadow-sm">
+                  {item.categoryLabel}
+                </span>
+              </div>
+
+              <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-5 gap-3">
                 <div>
-                  <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.12em] text-warm">
-                    {item.categoryLabel}
-                  </span>
-                  <h3 className="mt-2.5 font-editorial text-xl sm:text-[1.35rem] font-normal leading-snug text-ink group-hover:text-accent transition-colors">
+                  <h3 className="font-editorial text-lg sm:text-[1.35rem] font-normal text-ink leading-snug">
                     {item.name}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+                  <p className="mt-1 text-xs sm:text-[13px] leading-relaxed text-ink-secondary line-clamp-2">
                     {item.shortDescription}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-line flex items-center justify-between gap-2 text-xs font-medium text-ink">
-                  <span className="truncate text-ink-muted">
-                    {item.confirmedDoctors[0]}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-accent shrink-0">
-                    <span>Detalhes</span>
-                    <ArrowUpRight
-                      size={14}
-                      aria-hidden="true"
-                      className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    />
-                  </span>
+                <div className="pt-2.5 border-t border-line flex items-center justify-between text-xs font-semibold text-accent">
+                  <span>Ver detalhes</span>
+                  <ArrowUpRight
+                    size={15}
+                    className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
                 </div>
-              </button>
-            </article>
+              </div>
+            </button>
           ))}
         </div>
-
-        <p className="mt-7 text-xs sm:text-[0.8125rem] text-ink-muted">
-          As áreas listadas refletem registros públicos vinculados à clínica. Outros
-          profissionais, procedimentos ou exames complementares podem ser confirmados
-          diretamente com a recepção.
-        </p>
       </div>
 
-      <SpecialtyModal
-        specialty={activeSpecialty}
-        onClose={() => setActiveSpecialty(null)}
-      />
+      <SpecialtyModal specialty={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }

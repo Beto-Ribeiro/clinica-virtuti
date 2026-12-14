@@ -18,11 +18,11 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 w-full px-4 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
       <div className="mx-auto max-w-6xl pointer-events-auto">
-        <div className="flex items-center justify-between gap-3 rounded-full border border-line bg-[var(--bg-glass)] px-4 sm:px-5 py-2.5 backdrop-blur-md shadow-[var(--shadow-soft)] surface-transition">
+        <div className="flex items-center justify-between gap-3 rounded-full border border-line-strong bg-[var(--bg-glass-strong)] px-4 sm:px-5 py-2 backdrop-blur-lg shadow-[var(--shadow-card)] surface-transition">
           <a
             href="#inicio"
             className="inline-flex items-center rounded-full focus-visible:outline-offset-4"
-            aria-label="Clínica Virtuti — Voltar ao topo"
+            aria-label="Clínica Virtuti - Voltar ao topo"
           >
             <BrandMark />
           </a>
@@ -38,10 +38,10 @@ export function Header() {
                   key={item.id}
                   href={`#${item.id}`}
                   aria-current={isActive ? "location" : undefined}
-                  className={`px-3.5 py-2 text-sm font-medium whitespace-nowrap rounded-full transition-colors duration-200 ${
+                  className={`px-3.5 py-2 text-sm font-medium whitespace-nowrap rounded-full transition-all duration-200 ${
                     isActive
-                      ? "bg-subtle/90 text-ink"
-                      : "text-ink-secondary hover:text-ink hover:bg-subtle/40"
+                      ? "bg-accent-soft text-accent font-semibold"
+                      : "text-ink-secondary hover:text-ink hover:bg-subtle/60"
                   }`}
                 >
                   {item.label}
@@ -54,9 +54,9 @@ export function Header() {
             <a
               href={CLINIC_INFO.phoneHref}
               aria-label={`Ligar para ${CLINIC_INFO.phoneDisplay}`}
-              className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-full border border-line bg-elevated/80 text-ink-secondary hover:text-ink surface-transition"
+              className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full border border-line-strong bg-elevated text-ink-secondary hover:text-ink surface-transition"
             >
-              <Phone size={17} strokeWidth={1.75} aria-hidden="true" />
+              <Phone size={17} strokeWidth={1.8} aria-hidden="true" />
             </a>
 
             <ThemeToggle />
@@ -65,10 +65,10 @@ export function Header() {
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-medium whitespace-nowrap text-accent-fg hover:bg-accent-hover transition-colors"
+              className="btn-shine hidden sm:inline-flex min-h-[42px] items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold whitespace-nowrap text-accent-fg hover:bg-accent-hover shadow-[var(--shadow-soft)] transition-colors"
             >
               <MessageCircle size={16} aria-hidden="true" />
-              <span>WhatsApp</span>
+              <span>Agendar</span>
             </a>
           </div>
         </div>
