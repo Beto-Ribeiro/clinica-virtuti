@@ -1,10 +1,8 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { Check, Copy, MessageCircle, RotateCcw } from "lucide-react";
 import { EXPERIENCE_STEPS, SPECIALTIES } from "@/data/clinic";
-import { DURATION, EASE_PREMIUM } from "@/lib/motion";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -62,7 +60,7 @@ export function ExperienceSection() {
     <section
       id="experiencia"
       aria-labelledby="experiencia-titulo"
-      className="section-anchor py-16 sm:py-24 border-t border-line bg-surface/50 surface-transition"
+      className="section-anchor cv-auto py-16 sm:py-24 border-t border-line bg-surface/50 surface-transition"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-14 sm:space-y-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -114,153 +112,135 @@ export function ExperienceSection() {
                     </h3>
                   </div>
 
-                  <div className="flex items-center gap-1.5" aria-label="Progresso do orientador">
+                  <div className="flex items-center gap-1" aria-label="Progresso do orientador">
                     {[1, 2, 3].map((num) => (
                       <button
                         key={num}
                         type="button"
                         onClick={() => setStep(num as 1 | 2 | 3)}
                         aria-label={`Ir para o passo ${num}`}
-                        className={`h-2.5 rounded-full transition-all cursor-pointer ${
-                          step === num
-                            ? "w-8 bg-accent"
-                            : step > num
-                            ? "w-2.5 bg-accent/55"
-                            : "w-2.5 bg-subtle"
-                        }`}
-                      />
+                        aria-current={step === num ? "step" : undefined}
+                        className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full cursor-pointer hover:bg-surface transition-colors"
+                      >
+                        <span
+                          className={`block h-2.5 rounded-full transition-all duration-200 ${
+                            step === num
+                              ? "w-7 bg-accent"
+                              : step > num
+                              ? "w-2.5 bg-accent/55"
+                              : "w-2.5 bg-subtle"
+                          }`}
+                        />
+                      </button>
                     ))}
                   </div>
                 </div>
 
                 <div className="min-h-[168px]">
-                  <AnimatePresence mode="wait">
-                    {step === 1 && (
-                      <motion.div
-                        key="step-1"
-                        initial={{ opacity: 0, x: 10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -10 }}
-                        transition={{ duration: DURATION.quick, ease: EASE_PREMIUM }}
-                        className="space-y-3"
-                      >
+                  {step === 1 && (
+                    <div key="step-1" className="animate-step-in space-y-3">
+                      <p className="text-sm font-medium text-ink">
+                        1. Para quem você busca atendimento?
+                      </p>
+                      <div className="flex flex-wrap gap-2.5">
+                        {PATIENT_PROFILES.map((item) => {
+                          const active = profile === item.label;
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => {
+                                setProfile(item.label);
+                                setStep(2);
+                              }}
+                              className={`min-h-[44px] rounded-full px-4 py-2 text-sm font-medium border transition-colors cursor-pointer ${
+                                active
+                                  ? "bg-accent text-accent-fg border-accent"
+                                  : "bg-surface text-ink border-line hover:border-line-strong"
+                              }`}
+                            >
+                              {item.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {step === 2 && (
+                    <div key="step-2" className="animate-step-in space-y-3">
+                      <div className="flex items-center justify-between gap-2">
                         <p className="text-sm font-medium text-ink">
-                          1. Para quem você busca atendimento?
+                          2. Qual área mais se aproxima da sua necessidade?
                         </p>
-                        <div className="flex flex-wrap gap-2.5">
-                          {PATIENT_PROFILES.map((item) => {
-                            const active = profile === item.label;
-                            return (
-                              <button
-                                key={item.id}
-                                type="button"
-                                onClick={() => {
-                                  setProfile(item.label);
-                                  setStep(2);
-                                }}
-                                className={`min-h-[44px] rounded-full px-4 py-2 text-sm font-medium border transition-colors cursor-pointer ${
-                                  active
-                                    ? "bg-accent text-accent-fg border-accent"
-                                    : "bg-surface text-ink border-line hover:border-line-strong"
-                                }`}
-                              >
-                                {item.label}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </motion.div>
-                    )}
+                        <button
+                          type="button"
+                          onClick={() => setStep(1)}
+                          className="text-xs font-medium text-ink-muted hover:text-ink cursor-pointer"
+                        >
+                          Voltar
+                        </button>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {areaOptions.map((option) => {
+                          const active = specialty === option;
+                          return (
+                            <button
+                              key={option}
+                              type="button"
+                              onClick={() => {
+                                setSpecialty(option);
+                                setStep(3);
+                              }}
+                              className={`min-h-[40px] rounded-full px-3.5 py-2 text-xs sm:text-[0.8125rem] font-medium border transition-colors cursor-pointer ${
+                                active
+                                  ? "bg-accent text-accent-fg border-accent"
+                                  : "bg-surface text-ink-secondary border-line hover:text-ink hover:border-line-strong"
+                              }`}
+                            >
+                              {option}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
 
-                    {step === 2 && (
-                      <motion.div
-                        key="step-2"
-                        initial={{ opacity: 0, x: 10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -10 }}
-                        transition={{ duration: DURATION.quick, ease: EASE_PREMIUM }}
-                        className="space-y-3"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <p className="text-sm font-medium text-ink">
-                            2. Qual área mais se aproxima da sua necessidade?
-                          </p>
-                          <button
-                            type="button"
-                            onClick={() => setStep(1)}
-                            className="text-xs font-medium text-ink-muted hover:text-ink cursor-pointer"
-                          >
-                            Voltar
-                          </button>
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                          {areaOptions.map((option) => {
-                            const active = specialty === option;
-                            return (
-                              <button
-                                key={option}
-                                type="button"
-                                onClick={() => {
-                                  setSpecialty(option);
-                                  setStep(3);
-                                }}
-                                className={`min-h-[40px] rounded-full px-3.5 py-2 text-xs sm:text-[0.8125rem] font-medium border transition-colors cursor-pointer ${
-                                  active
-                                    ? "bg-accent text-accent-fg border-accent"
-                                    : "bg-surface text-ink-secondary border-line hover:text-ink hover:border-line-strong"
-                                }`}
-                              >
-                                {option}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </motion.div>
-                    )}
-
-                    {step === 3 && (
-                      <motion.div
-                        key="step-3"
-                        initial={{ opacity: 0, x: 10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -10 }}
-                        transition={{ duration: DURATION.quick, ease: EASE_PREMIUM }}
-                        className="space-y-3"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <p className="text-sm font-medium text-ink">
-                            3. Qual período costuma ser mais confortável?
-                          </p>
-                          <button
-                            type="button"
-                            onClick={() => setStep(2)}
-                            className="text-xs font-medium text-ink-muted hover:text-ink cursor-pointer"
-                          >
-                            Voltar
-                          </button>
-                        </div>
-                        <div className="flex flex-wrap gap-2.5">
-                          {TIME_WINDOWS.map((slot) => {
-                            const active = timeWindow === slot.label;
-                            return (
-                              <button
-                                key={slot.id}
-                                type="button"
-                                onClick={() => setTimeWindow(slot.label)}
-                                className={`min-h-[44px] rounded-full px-4 py-2 text-sm font-medium border transition-colors cursor-pointer ${
-                                  active
-                                    ? "bg-accent text-accent-fg border-accent"
-                                    : "bg-surface text-ink border-line hover:border-line-strong"
-                                }`}
-                              >
-                                {slot.label}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {step === 3 && (
+                    <div key="step-3" className="animate-step-in space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-sm font-medium text-ink">
+                          3. Qual período costuma ser mais confortável?
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => setStep(2)}
+                          className="text-xs font-medium text-ink-muted hover:text-ink cursor-pointer"
+                        >
+                          Voltar
+                        </button>
+                      </div>
+                      <div className="flex flex-wrap gap-2.5">
+                        {TIME_WINDOWS.map((slot) => {
+                          const active = timeWindow === slot.label;
+                          return (
+                            <button
+                              key={slot.id}
+                              type="button"
+                              onClick={() => setTimeWindow(slot.label)}
+                              className={`min-h-[44px] rounded-full px-4 py-2 text-sm font-medium border transition-colors cursor-pointer ${
+                                active
+                                  ? "bg-accent text-accent-fg border-accent"
+                                  : "bg-surface text-ink border-line hover:border-line-strong"
+                              }`}
+                            >
+                              {slot.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-line text-xs text-ink-muted">

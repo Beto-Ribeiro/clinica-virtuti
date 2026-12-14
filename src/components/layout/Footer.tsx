@@ -5,7 +5,7 @@ import { BrandMark } from "@/components/ui/BrandMark";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-surface/65 pb-24 md:pb-0 surface-transition">
+    <footer className="border-t border-line bg-surface/65 pb-24 lg:pb-0 surface-transition">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-line">
           <div className="md:col-span-5 space-y-4">

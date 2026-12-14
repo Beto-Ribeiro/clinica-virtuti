@@ -1,22 +1,11 @@
-"use client";
-
-import React, { useRef } from "react";
+import React from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "motion/react";
 import { Car, Clock, MapPin, MessageCircle } from "lucide-react";
 import { CLINIC_INFO } from "@/data/clinic";
-import { DURATION, EASE_PREMIUM } from "@/lib/motion";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { Button } from "@/components/ui/Button";
 
 export function HeroSection() {
-  const imageWrapRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: imageWrapRef,
-    offset: ["start start", "end start"],
-  });
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, 28]);
-
   return (
     <section
       id="inicio"
@@ -25,24 +14,15 @@ export function HeroSection() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-6 sm:space-y-7">
-            <motion.p
-              initial={{ y: 8 }}
-              animate={{ y: 0 }}
-              transition={{ duration: DURATION.standard, ease: EASE_PREMIUM }}
-              className="text-xs sm:text-[0.8125rem] font-medium uppercase tracking-[0.16em] text-warm"
-            >
-              {CLINIC_INFO.addressNeighborhood} · {CLINIC_INFO.addressCity}, {CLINIC_INFO.addressState}
-            </motion.p>
+            <p className="text-xs sm:text-[0.8125rem] font-medium uppercase tracking-[0.16em] text-warm">
+              {CLINIC_INFO.addressNeighborhood} · {CLINIC_INFO.addressCity},{" "}
+              {CLINIC_INFO.addressState}
+            </p>
 
-            <motion.h1
-              initial={{ y: 12 }}
-              animate={{ y: 0 }}
-              transition={{ duration: DURATION.editorial, ease: EASE_PREMIUM }}
-              className="font-editorial text-[2.35rem] leading-[1.06] sm:text-[3.35rem] lg:text-[4.15rem] font-normal text-ink"
-            >
+            <h1 className="font-editorial text-[2.35rem] leading-[1.06] sm:text-[3.35rem] lg:text-[4.15rem] font-normal text-ink">
               Medicina e cuidado multidisciplinar,{" "}
               <span className="italic text-accent">no seu tempo</span>.
-            </motion.h1>
+            </h1>
 
             <p className="text-base sm:text-[1.125rem] leading-[1.65] text-ink-secondary max-w-xl">
               Um espaço tranquilo em Taubaté que reúne neurologia, endocrinologia,
@@ -73,48 +53,39 @@ export function HeroSection() {
               </Button>
             </div>
 
-            <dl className="pt-4 border-t border-line grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 text-xs sm:text-[0.8125rem] text-ink-secondary">
-              <div className="flex items-center gap-2">
+            <ul
+              aria-label="Informações principais da clínica"
+              className="pt-4 border-t border-line flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs sm:text-[0.8125rem] text-ink-secondary"
+            >
+              <li className="flex items-center gap-2 whitespace-nowrap font-medium text-ink">
                 <Clock size={15} className="shrink-0 text-accent" aria-hidden="true" />
-                <div>
-                  <dt className="sr-only">Horário</dt>
-                  <dd className="font-medium text-ink">{CLINIC_INFO.hoursShort}</dd>
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
+                <span>{CLINIC_INFO.hoursShort}</span>
+              </li>
+              <li className="flex items-center gap-2 whitespace-nowrap font-medium text-ink">
                 <MapPin size={15} className="shrink-0 text-accent" aria-hidden="true" />
-                <div>
-                  <dt className="sr-only">Endereço</dt>
-                  <dd className="font-medium text-ink">{CLINIC_INFO.addressStreet}</dd>
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
+                <span>{CLINIC_INFO.addressStreet}</span>
+              </li>
+              <li className="flex items-center gap-2 whitespace-nowrap font-medium text-ink">
                 <Car size={15} className="shrink-0 text-accent" aria-hidden="true" />
-                <div>
-                  <dt className="sr-only">Facilidade</dt>
-                  <dd className="font-medium text-ink">Estacionamento em frente</dd>
-                </div>
-              </div>
-            </dl>
+                <span>Estacionamento em frente</span>
+              </li>
+            </ul>
           </div>
 
-          <div className="lg:col-span-6" ref={imageWrapRef}>
+          <div className="lg:col-span-6">
             <figure className="relative overflow-hidden rounded-[1.75rem] border border-line bg-surface shadow-[var(--shadow-soft)]">
-              <motion.div
-                style={{ y: imageY }}
-                className="relative aspect-[4/3] w-full will-change-transform"
-              >
+              <div className="relative aspect-[4/3] w-full">
                 <Image
                   src="/images/hero-architecture.webp"
                   alt="Ambiente arquitetônico claro em pedra travertino, reboco mineral e ramo de eucalipto sob luz da manhã"
                   fill
                   priority
                   fetchPriority="high"
-                  sizes="(max-width: 1024px) 100vw, 560px"
-                  className="object-cover scale-[1.03]"
+                  sizes="(max-width: 640px) 384px, (max-width: 1024px) 720px, 560px"
+                  className="object-cover"
                 />
-              </motion.div>
-              <figcaption className="flex items-center justify-between gap-3 px-5 py-3.5 text-[11px] text-ink-muted bg-elevated/85 backdrop-blur-sm border-t border-line">
+              </div>
+              <figcaption className="flex items-center justify-between gap-3 px-5 py-3.5 text-[11px] text-ink-muted bg-elevated/90 border-t border-line">
                 <span>Atendimento humanizado desde 2015</span>
                 <span>Imagem conceitual ilustrativa</span>
               </figcaption>

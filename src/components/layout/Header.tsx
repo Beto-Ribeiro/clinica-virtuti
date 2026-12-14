@@ -1,11 +1,9 @@
 "use client";
 
 import React, { useMemo } from "react";
-import { motion } from "motion/react";
 import { MessageCircle, Phone } from "lucide-react";
 import { CLINIC_INFO, NAV_LINKS } from "@/data/clinic";
 import { useActiveSection } from "@/hooks/useActiveSection";
-import { DURATION, EASE_PREMIUM } from "@/lib/motion";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -31,7 +29,7 @@ export function Header() {
 
           <nav
             aria-label="Navegação principal"
-            className="hidden md:flex items-center gap-1"
+            className="hidden lg:flex items-center gap-1"
           >
             {NAV_LINKS.map((item) => {
               const isActive = activeId === item.id;
@@ -39,30 +37,24 @@ export function Header() {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className={`relative px-3.5 py-2 text-sm font-medium rounded-full transition-colors ${
+                  aria-current={isActive ? "location" : undefined}
+                  className={`px-3.5 py-2 text-sm font-medium whitespace-nowrap rounded-full transition-colors duration-200 ${
                     isActive
-                      ? "text-ink"
-                      : "text-ink-secondary hover:text-ink"
+                      ? "bg-subtle/90 text-ink"
+                      : "text-ink-secondary hover:text-ink hover:bg-subtle/40"
                   }`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="desktopNavActive"
-                      transition={{ duration: DURATION.quick, ease: EASE_PREMIUM }}
-                      className="absolute inset-0 rounded-full bg-subtle/90 -z-10"
-                    />
-                  )}
                   {item.label}
                 </a>
               );
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <a
               href={CLINIC_INFO.phoneHref}
               aria-label={`Ligar para ${CLINIC_INFO.phoneDisplay}`}
-              className="inline-flex md:hidden h-11 w-11 items-center justify-center rounded-full border border-line bg-elevated/80 text-ink-secondary hover:text-ink surface-transition"
+              className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-full border border-line bg-elevated/80 text-ink-secondary hover:text-ink surface-transition"
             >
               <Phone size={17} strokeWidth={1.75} aria-hidden="true" />
             </a>
@@ -73,7 +65,7 @@ export function Header() {
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-fg hover:bg-accent-hover transition-colors"
+              className="hidden sm:inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-medium whitespace-nowrap text-accent-fg hover:bg-accent-hover transition-colors"
             >
               <MessageCircle size={16} aria-hidden="true" />
               <span>WhatsApp</span>

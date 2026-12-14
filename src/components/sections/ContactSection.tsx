@@ -32,7 +32,7 @@ export function ContactSection() {
     <section
       id="contato"
       aria-labelledby="contato-titulo"
-      className="section-anchor py-16 sm:py-24 border-t border-line bg-surface/45 surface-transition"
+      className="section-anchor cv-auto py-16 sm:py-24 border-t border-line bg-surface/45 surface-transition"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -124,17 +124,17 @@ export function ContactSection() {
                     href={buildWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-accent-fg hover:bg-accent-hover transition-colors"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-accent px-4 py-3 text-[0.8125rem] xl:text-sm font-medium whitespace-nowrap text-accent-fg hover:bg-accent-hover transition-colors"
                   >
-                    <MessageCircle size={17} aria-hidden="true" />
+                    <MessageCircle size={16} className="shrink-0" aria-hidden="true" />
                     <span>WhatsApp {CLINIC_INFO.whatsappDisplay}</span>
                   </a>
 
                   <a
                     href={CLINIC_INFO.phoneHref}
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-line-strong bg-surface px-5 py-3 text-sm font-medium text-ink hover:bg-subtle/60 transition-colors"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-line-strong bg-surface px-4 py-3 text-[0.8125rem] xl:text-sm font-medium whitespace-nowrap text-ink hover:bg-subtle/60 transition-colors"
                   >
-                    <Phone size={16} aria-hidden="true" />
+                    <Phone size={15} className="shrink-0" aria-hidden="true" />
                     <span>Ligar {CLINIC_INFO.phoneDisplay}</span>
                   </a>
                 </div>
