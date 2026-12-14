@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Clínica Virtuti — Design Tokens
+   Arquitetura modular preparada para troca futura de identidade visual.
+   Tema padrão inicial: Light Mode.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Superfícies */
+  --bg-canvas: #FAF8F4;
+  --bg-surface: #F3EFE8;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #EAE4DA;
+  --bg-glass: rgba(250, 248, 244, 0.84);
+  --bg-glass-strong: rgba(250, 248, 244, 0.94);
+
+  /* Tipografia */
+  --fg-primary: #181A18;
+  --fg-secondary: #4E534D;
+  --fg-muted: #666B64;
+
+  /* Acentos da marca */
+  --accent-primary: #213A32;
+  --accent-primary-hover: #172A24;
+  --accent-primary-fg: #FAF8F4;
+  --accent-soft: #E3ECE8;
+  --accent-warm: #85573A;
+  --accent-warm-soft: #F1E8E1;
+
+  /* Bordas e linhas estruturais */
+  --border-hairline: rgba(24, 26, 24, 0.09);
+  --border-strong: rgba(24, 26, 24, 0.18);
+
+  /* Sombras sutis (sem peso excessivo) */
+  --shadow-soft: 0 1px 2px rgba(24, 26, 24, 0.04), 0 8px 24px -12px rgba(24, 26, 24, 0.08);
+  --shadow-float: 0 4px 20px -4px rgba(24, 26, 24, 0.10), 0 1px 3px rgba(24, 26, 24, 0.05);
+  --shadow-modal: 0 24px 64px -16px rgba(24, 26, 24, 0.22);
+
+  /* Raios de borda */
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.375rem;
+  --radius-xl: 1.875rem;
+  --radius-pill: 9999px;
+
+  /* Transições */
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-quick: 180ms;
+  --duration-standard: 380ms;
+  --duration-editorial: 680ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #111412;
+  --bg-surface: #181C19;
+  --bg-elevated: #202521;
+  --bg-subtle: #282E29;
+  --bg-glass: rgba(17, 20, 18, 0.82);
+  --bg-glass-strong: rgba(24, 28, 25, 0.94);
+
+  --fg-primary: #F4F1EA;
+  --fg-secondary: #C6C4BC;
+  --fg-muted: #989B93;
+
+  --accent-primary: #8FB5A3;
+  --accent-primary-hover: #A5C9B8;
+  --accent-primary-fg: #111412;
+  --accent-soft: rgba(143, 181, 163, 0.14);
+  --accent-warm: #D4A586;
+  --accent-warm-soft: rgba(212, 165, 134, 0.14);
+
+  --border-hairline: rgba(244, 241, 234, 0.10);
+  --border-strong: rgba(244, 241, 234, 0.20);
+
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px -12px rgba(0, 0, 0, 0.45);
+  --shadow-float: 0 8px 28px -4px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.30);
+  --shadow-modal: 0 24px 64px -12px rgba(0, 0, 0, 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-quick: 0ms;
+    --duration-standard: 0ms;
+    --duration-editorial: 0ms;
+  }
+}
