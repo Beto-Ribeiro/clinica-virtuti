@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useCallback, useEffect, useMemo, useState } from "react";
+import React, { createContext, useCallback, useMemo, useSyncExternalStore } from "react";
 import { MotionConfig } from "motion/react";
 
 export type ThemeMode = "light" | "dark";
@@ -13,35 +13,52 @@ interface ThemeContextValue {
 }
 
 const STORAGE_KEY = "virtuti-theme";
+const THEME_EVENT = "virtuti-theme-change";
 
 export const ThemeContext = createContext<ThemeContextValue | null>(null);
 
+function subscribeTheme(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(THEME_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(THEME_EVENT, callback);
+  };
+}
+
+function getThemeSnapshot(): ThemeMode {
+  try {
+    const attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "dark") return "dark";
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    return saved === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+}
+
+function getServerThemeSnapshot(): ThemeMode {
+  return "light";
+}
+
+function emptySubscribe() {
+  return () => {};
+}
+
 export function AppProviders({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>("light");
-  const [mounted, setMounted] = useState(false);
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot
+  );
 
-  useEffect(() => {
-    let initial: ThemeMode = "light";
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === "dark" || saved === "light") {
-        initial = saved;
-      }
-    } catch {
-      initial = "light";
-    }
-
-    setThemeState(initial);
-    if (initial === "dark") {
-      document.documentElement.setAttribute("data-theme", "dark");
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-    }
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   const setTheme = useCallback((next: ThemeMode) => {
-    setThemeState(next);
     if (next === "dark") {
       document.documentElement.setAttribute("data-theme", "dark");
     } else {
@@ -52,6 +69,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     } catch {
       // Ignora erro caso storage esteja restrito
     }
+    window.dispatchEvent(new Event(THEME_EVENT));
   }, []);
 
   const toggleTheme = useCallback(() => {
