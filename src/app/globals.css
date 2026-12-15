@@ -313,6 +313,37 @@
   animation: virtutiStepIn var(--duration-quick) var(--ease-premium) both;
 }
 
+@keyframes virtutiHeroSlideIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes virtutiHeroProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-hero-slide-in {
+  animation: virtutiHeroSlideIn 650ms var(--ease-premium) both;
+}
+
+.hero-dot-progress {
+  transform-origin: left center;
+  animation: virtutiHeroProgress 5000ms linear forwards;
+}
+
+.hero-dot-progress[data-paused="true"] {
+  animation-play-state: paused;
+}
+
 /* Transição de tema/página via View Transitions API */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -357,7 +388,13 @@
   .animate-fade-in,
   .animate-sheet-in,
   .animate-card-in,
-  .animate-step-in {
+  .animate-step-in,
+  .animate-hero-slide-in {
     animation: none;
+  }
+
+  .hero-dot-progress {
+    animation: none;
+    transform: scaleX(1);
   }
 }
