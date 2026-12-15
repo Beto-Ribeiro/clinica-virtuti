@@ -50,7 +50,7 @@
 
 ## 4. Direção de UX/UI Definida
 
-- **Conceito**: *Warm Architectural Wellness* (calma tátil inspirada na Aesop, minimalismo da MUJI, clareza modular da Notion/Stripe, rigor tipográfico Pentagram, fluidez de motion Apple/Framer e descoberta simples estilo Airbnb/Duolingo).
-- **Tema padrão**: Light Mode (`#FAF8F4` alabastro quente, `#213A32` pinho botânico profundo, `#85573A` terracota sóbria) com alternância fluida e persistente para Dark Mode (`#111412`).
-- **Tipografia**: `Newsreader` (display serif editorial em sentence case) + `Plus Jakarta Sans` (interface e leitura limpa).
-- **Diretriz de imagens e equipe**: 100% das fotografias são conceituais e arquitetônicas geradas por IA (sem pessoas, sem simulação de instalações reais); apresentação do corpo clínico exclusivamente tipográfica, preservando credibilidade.
+- **Conceito**: *Warm Clinical Luxury* (inspiração em clínicas de alto padrão como Biograph, Clinique La Prairie e Einstein, unida a princípios da Apple, Linear e Stripe, além das 20 leis de UX).
+- **Tema padrão**: Light Mode (`#F6F7F5` canvas, `#0E5A49` esmeralda profundo, `#B44F29` terracota) com alternância via View Transitions e persistência local para Dark Mode (`#0B1210`).
+- **Tipografia**: `Manrope` (títulos modernos sans-serif de precisão clínica) + `Plus Jakarta Sans` (leitura e UI).
+- **Diretriz de imagens e equipe**: 100% das fotografias e retratos gerados por IA em caráter ilustrativo para esta demonstração, sem uso de bancos de imagens externos.

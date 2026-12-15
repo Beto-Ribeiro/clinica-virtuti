@@ -45,7 +45,7 @@ export function BrandMark({
       </svg>
       <span className="flex flex-col leading-none">
         <span
-          className={`font-editorial text-[1.28rem] sm:text-[1.4rem] font-normal tracking-tight ${
+          className={`font-display text-[1.25rem] sm:text-[1.35rem] font-semibold tracking-[-0.035em] ${
             inverted ? "text-on-deep" : "text-ink"
           }`}
         >

@@ -20,7 +20,7 @@ export function TeamSection() {
             </p>
             <h2
               id="equipe-titulo"
-              className="mt-2 font-editorial text-3xl sm:text-4xl lg:text-[2.65rem] font-normal leading-[1.12] text-ink"
+              className="mt-2 font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold leading-[1.12] text-ink"
             >
               Especialistas com acompanhamento próximo.
             </h2>
@@ -56,7 +56,7 @@ export function TeamSection() {
                       </span>
                     </div>
 
-                    <h3 className="mt-1.5 font-editorial text-xl sm:text-[1.4rem] font-normal text-ink leading-tight">
+                    <h3 className="mt-1.5 font-display text-xl sm:text-[1.32rem] font-semibold text-ink leading-tight">
                       {member.name}
                     </h3>
 

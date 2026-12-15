@@ -83,7 +83,7 @@ export function SpecialtyModal({ specialty, onClose }: SpecialtyModalProps) {
           <div>
             <h3
               id="specialty-modal-title"
-              className="font-editorial text-2xl sm:text-3xl font-normal text-ink"
+              className="font-display text-2xl sm:text-3xl font-semibold text-ink"
             >
               {specialty.name}
             </h3>

@@ -10,11 +10,11 @@ export function HeroSection() {
     <section
       id="inicio"
       aria-labelledby="hero-titulo"
-      className="relative overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20 bg-canvas surface-transition"
+      className="hero-surface relative overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20 border-b border-line-strong surface-transition"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-10%] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,var(--accent-soft)_0%,transparent_70%)] opacity-80"
+        className="pointer-events-none absolute -top-24 right-[-10%] h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,var(--accent-soft)_0%,transparent_70%)] opacity-90"
       />
       <div
         aria-hidden="true"
@@ -24,21 +24,17 @@ export function HeroSection() {
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-5 sm:space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent-soft px-3.5 py-1.5 text-xs font-semibold text-accent">
-              <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-              <span>Saúde · Mente · Movimento</span>
-            </div>
-
             <h1
               id="hero-titulo"
-              className="font-editorial text-[2.45rem] sm:text-5xl lg:text-[3.55rem] font-normal leading-[1.06] tracking-[-0.03em] text-ink"
+              className="font-display text-[2.45rem] sm:text-5xl lg:text-[3.7rem] font-semibold leading-[1.04] tracking-[-0.04em] text-ink"
             >
-              Cuidado médico completo, sem pressa.
+              Cuidado médico completo,{" "}
+              <span className="text-accent">no seu tempo.</span>
             </h1>
 
-            <p className="max-w-lg text-base sm:text-lg leading-relaxed text-ink-secondary">
-              Oito especialidades no mesmo espaço para atender adultos, crianças
-              e idosos com acolhimento.
+            <p className="max-w-lg text-base sm:text-[1.125rem] leading-relaxed text-ink-secondary">
+              Oito especialidades no mesmo endereço em Taubaté, com atenção de
+              verdade para adultos, crianças e idosos.
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
@@ -47,7 +43,7 @@ export function HeroSection() {
                 variant="primary"
                 external
                 fullWidthMobile
-                className="px-6 py-3.5 text-[0.95rem] font-semibold"
+                className="min-h-[54px] px-7 py-3.5 text-[0.975rem] font-semibold shadow-[var(--shadow-cta)]"
               >
                 <MessageCircle size={18} aria-hidden="true" />
                 <span>Agendar pelo WhatsApp</span>
@@ -57,35 +53,35 @@ export function HeroSection() {
                 href="#especialidades"
                 variant="secondary"
                 fullWidthMobile
-                className="px-6 py-3.5 text-[0.95rem] font-semibold"
+                className="min-h-[54px] px-6 py-3.5 text-[0.975rem] font-semibold border-ink/25"
               >
                 <span>Ver especialidades</span>
                 <ArrowRight size={17} aria-hidden="true" />
               </Button>
             </div>
 
-            <ul className="grid grid-cols-3 gap-3 sm:gap-5 pt-4 border-t border-line-strong">
-              <li>
-                <p className="font-editorial text-xl sm:text-2xl text-ink">
+            <ul className="grid grid-cols-3 gap-2.5 sm:gap-4 pt-2">
+              <li className="rounded-2xl border border-line-strong bg-elevated px-3.5 py-3 shadow-[var(--shadow-card)]">
+                <p className="font-display text-xl sm:text-2xl font-semibold text-accent">
                   {CLINIC_INFO.foundedYear}
                 </p>
-                <p className="text-xs text-ink-muted mt-0.5">
-                  Atuação contínua
+                <p className="text-xs font-medium text-ink-secondary mt-0.5">
+                  Em atividade
                 </p>
               </li>
-              <li>
-                <p className="font-editorial text-xl sm:text-2xl text-ink">
-                  {CLINIC_INFO.hoursShort}
+              <li className="rounded-2xl border border-line-strong bg-elevated px-3.5 py-3 shadow-[var(--shadow-card)]">
+                <p className="font-display text-xl sm:text-2xl font-semibold text-accent">
+                  8h–20h
                 </p>
-                <p className="text-xs text-ink-muted mt-0.5">
-                  Horário ampliado
+                <p className="text-xs font-medium text-ink-secondary mt-0.5">
+                  Seg a Sex
                 </p>
               </li>
-              <li>
-                <p className="font-editorial text-xl sm:text-2xl text-ink">
+              <li className="rounded-2xl border border-line-strong bg-elevated px-3.5 py-3 shadow-[var(--shadow-card)]">
+                <p className="font-display text-xl sm:text-2xl font-semibold text-accent">
                   8 áreas
                 </p>
-                <p className="text-xs text-ink-muted mt-0.5">
+                <p className="text-xs font-medium text-ink-secondary mt-0.5">
                   No mesmo lugar
                 </p>
               </li>
@@ -93,8 +89,8 @@ export function HeroSection() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative rounded-[2rem] border border-line-strong bg-elevated p-2 sm:p-2.5 shadow-[var(--shadow-float)] surface-transition">
-              <div className="hero-sheen relative aspect-[4/3] w-full overflow-hidden rounded-[1.55rem] bg-surface">
+            <div className="relative rounded-[2rem] bg-[#0B261F] p-2 sm:p-2.5 ring-1 ring-white/15 shadow-[0_28px_64px_-16px_rgba(8,31,25,0.38)]">
+              <div className="hero-sheen relative aspect-[4/3] w-full overflow-hidden rounded-[1.55rem] bg-[#0B261F]">
                 <Image
                   src="/images/hero-clinic-hd.webp"
                   alt="Médica em consulta acolhedora com paciente sorrindo em consultório moderno e iluminado"
@@ -104,14 +100,14 @@ export function HeroSection() {
                   sizes="(max-width: 1024px) 100vw, 560px"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/15" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#051712]/80 via-[#051712]/15 to-[#051712]/25" />
 
-                <div className="float-gentle absolute top-3.5 left-3.5 sm:top-5 sm:left-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-[var(--bg-glass-strong)] backdrop-blur-md px-3 py-1.5 text-xs font-semibold text-ink shadow-[var(--shadow-card)]">
+                <div className="float-gentle absolute top-3.5 left-3.5 sm:top-5 sm:left-5 inline-flex items-center gap-2 rounded-full border border-white/30 bg-[var(--bg-glass-strong)] backdrop-blur-md px-3.5 py-1.5 text-xs font-semibold text-ink shadow-[var(--shadow-card)]">
                   <ShieldCheck size={15} className="text-accent shrink-0" aria-hidden="true" />
                   <span>Atendimento humanizado</span>
                 </div>
 
-                <div className="float-gentle-delayed absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-5 sm:left-5 sm:right-auto sm:max-w-[350px] rounded-2xl border border-white/25 bg-[var(--bg-glass-strong)] backdrop-blur-lg p-3 sm:p-3.5 shadow-[var(--shadow-float)] flex items-center gap-3">
+                <div className="float-gentle-delayed absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-5 sm:left-5 sm:right-auto sm:max-w-[350px] rounded-2xl border border-white/30 bg-[var(--bg-glass-strong)] backdrop-blur-lg p-3 sm:p-3.5 shadow-[var(--shadow-float)] flex items-center gap-3">
                   <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-fg shadow-sm">
                     <CalendarCheck2 size={18} aria-hidden="true" />
                   </span>

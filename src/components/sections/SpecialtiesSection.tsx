@@ -50,7 +50,7 @@ export function SpecialtiesSection() {
             </p>
             <h2
               id="especialidades-titulo"
-              className="mt-2 font-editorial text-3xl sm:text-4xl lg:text-[2.65rem] font-normal leading-[1.12] text-ink"
+              className="mt-2 font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold leading-[1.12] text-ink"
             >
               Escolha a área certa logo no primeiro olhar.
             </h2>
@@ -61,30 +61,36 @@ export function SpecialtiesSection() {
           </p>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Filtrar especialidades"
-          className="flex flex-wrap gap-2"
-        >
-          {SPECIALTY_CATEGORIES.map((tab) => {
-            const active = category === tab.id;
-            return (
-              <button
-                key={tab.id}
-                role="tab"
-                aria-selected={active}
-                type="button"
-                onClick={() => handleCategoryChange(tab.id)}
-                className={`min-h-[40px] rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                  active
-                    ? "bg-accent text-accent-fg shadow-[var(--shadow-soft)]"
-                    : "border border-line-strong bg-elevated text-ink-secondary hover:text-ink hover:border-accent/40"
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div
+            role="tablist"
+            aria-label="Filtrar especialidades"
+            className="flex flex-wrap gap-2"
+          >
+            {SPECIALTY_CATEGORIES.map((tab) => {
+              const active = category === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  role="tab"
+                  aria-selected={active}
+                  type="button"
+                  onClick={() => handleCategoryChange(tab.id)}
+                  className={`min-h-[42px] rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                    active
+                      ? "bg-accent text-accent-fg shadow-[var(--shadow-soft)]"
+                      : "border border-line-strong bg-elevated text-ink-secondary hover:text-ink hover:border-accent/40"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <span className="inline-flex items-center rounded-full border border-line-strong bg-surface px-3 py-1 text-xs font-semibold text-ink-secondary">
+            {filtered.length} {filtered.length === 1 ? "área" : "áreas"}
+          </span>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
@@ -110,7 +116,7 @@ export function SpecialtiesSection() {
 
               <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-5 gap-3">
                 <div>
-                  <h3 className="font-editorial text-lg sm:text-[1.35rem] font-normal text-ink leading-snug">
+                  <h3 className="font-display text-lg sm:text-[1.28rem] font-semibold text-ink leading-snug">
                     {item.name}
                   </h3>
                   <p className="mt-1 text-xs sm:text-[13px] leading-relaxed text-ink-secondary line-clamp-2">

@@ -46,7 +46,7 @@ export function AboutSection() {
             </p>
             <h2
               id="sobre-titulo"
-              className="font-editorial text-3xl sm:text-4xl lg:text-[2.65rem] font-normal leading-[1.12] text-ink"
+              className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold leading-[1.12] text-ink"
             >
               Menos correria entre consultas. Mais atenção no mesmo lugar.
             </h2>
@@ -64,19 +64,19 @@ export function AboutSection() {
 
             <div className="grid grid-cols-3 gap-3 pt-2">
               <div className="card-floating rounded-2xl border border-line-strong bg-elevated p-3.5 sm:p-4">
-                <p className="font-editorial text-xl sm:text-2xl text-accent">
+                <p className="font-display text-xl sm:text-2xl font-semibold text-accent">
                   {CLINIC_INFO.foundedYear}
                 </p>
                 <p className="text-xs text-ink-secondary mt-0.5">Em Taubaté</p>
               </div>
               <div className="card-floating rounded-2xl border border-line-strong bg-elevated p-3.5 sm:p-4">
-                <p className="font-editorial text-xl sm:text-2xl text-accent">
+                <p className="font-display text-xl sm:text-2xl font-semibold text-accent">
                   8h–20h
                 </p>
                 <p className="text-xs text-ink-secondary mt-0.5">Seg a Sex</p>
               </div>
               <div className="card-floating rounded-2xl border border-line-strong bg-elevated p-3.5 sm:p-4">
-                <p className="font-editorial text-xl sm:text-2xl text-accent">
+                <p className="font-display text-xl sm:text-2xl font-semibold text-accent">
                   8 áreas
                 </p>
                 <p className="text-xs text-ink-secondary mt-0.5">Integradas</p>

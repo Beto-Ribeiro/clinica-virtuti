@@ -22,7 +22,7 @@ export function FaqSection() {
             </p>
             <h2
               id="duvidas-titulo"
-              className="mt-2 font-editorial text-3xl sm:text-4xl lg:text-[2.6rem] font-normal leading-[1.12] text-ink"
+              className="mt-2 font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold leading-[1.12] text-ink"
             >
               Respostas rápidas antes da sua consulta.
             </h2>

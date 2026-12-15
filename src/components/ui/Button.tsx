@@ -26,9 +26,9 @@ export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "btn-shine bg-accent text-accent-fg hover:bg-accent-hover shadow-[var(--shadow-card)] border border-transparent",
+    "btn-shine bg-accent text-accent-fg hover:bg-accent-hover shadow-[var(--shadow-cta)] border border-transparent",
   secondary:
-    "bg-elevated text-ink border border-line-strong hover:bg-surface hover:border-ink/35 shadow-[var(--shadow-soft)]",
+    "bg-elevated text-ink border border-line-strong hover:bg-surface hover:border-ink/40 shadow-[var(--shadow-soft)]",
   ghost:
     "bg-transparent text-ink-secondary hover:text-ink hover:bg-subtle/60 border border-transparent",
 };

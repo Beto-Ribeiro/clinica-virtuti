@@ -57,7 +57,7 @@ export function DifferentialsSection() {
             </p>
             <h2
               id="diferenciais-titulo"
-              className="mt-2 font-editorial text-3xl sm:text-4xl lg:text-[2.65rem] font-normal leading-[1.12] text-on-deep"
+              className="mt-2 font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold leading-[1.12] text-on-deep"
             >
               Estrutura pensada para facilitar sua rotina.
             </h2>
@@ -103,7 +103,7 @@ export function DifferentialsSection() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
                 <div className="absolute bottom-3.5 left-4 inline-flex items-baseline gap-2 rounded-full bg-canvas px-3.5 py-1.5 text-ink shadow-md">
-                  <span className="font-editorial text-lg font-medium text-accent">
+                  <span className="font-display text-lg font-semibold text-accent">
                     {item.metric}
                   </span>
                   <span className="text-[11px] font-medium text-ink-secondary">
