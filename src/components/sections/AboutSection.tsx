@@ -1,7 +1,7 @@
 import React from "react";
-import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
-import { CLINIC_INFO } from "@/data/clinic";
+import { ScrollRevealText } from "@/components/ui/ScrollRevealText";
+import { CLINIC_INFO, CLINIC_RATING } from "@/data/clinic";
 
 export function AboutSection() {
   return (
@@ -10,80 +10,106 @@ export function AboutSection() {
       aria-labelledby="sobre-titulo"
       className="section-anchor cv-auto py-16 sm:py-24 bg-surface-warm border-b border-line-strong surface-transition"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-          <Reveal className="lg:col-span-6">
-            <div className="relative pb-8 sm:pb-12 pr-0 sm:pr-10">
-              <div className="card-floating relative aspect-[4/3] w-full overflow-hidden rounded-[1.75rem] border border-line-strong bg-elevated">
-                <Image
-                  src="/images/clinic-reception-happy.webp"
-                  alt="Recepção ampla e iluminada com pacientes sendo acolhidos pela equipe"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 520px"
-                  className="object-cover"
-                />
-              </div>
-
-              <div className="card-floating float-gentle-delayed hidden sm:block absolute bottom-0 right-0 w-[210px] aspect-[4/3] overflow-hidden rounded-2xl border-2 border-elevated bg-elevated shadow-[var(--shadow-float)]">
-                <Image
-                  src="/images/clinic-equipment-tech.webp"
-                  alt="Equipamentos de saúde modernos em sala limpa e organizada"
-                  fill
-                  sizes="210px"
-                  className="object-cover"
-                />
-              </div>
-
-              <span className="absolute top-4 left-4 inline-flex items-center rounded-full bg-warm px-3 py-1 text-xs font-semibold text-white shadow-sm">
-                Desde {CLINIC_INFO.foundedYear}
-              </span>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.08} className="lg:col-span-6 space-y-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-warm">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-12 sm:space-y-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <Reveal className="lg:col-span-4 space-y-5">
+            <span className="inline-flex items-center rounded-full border border-line-strong bg-elevated px-3.5 py-1 text-xs font-semibold text-warm shadow-sm">
               Sobre a clínica
-            </p>
-            <h2
-              id="sobre-titulo"
-              className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold leading-[1.12] text-ink"
-            >
-              Menos correria entre consultas. Mais atenção no mesmo lugar.
-            </h2>
+            </span>
 
-            <p className="text-base leading-relaxed text-ink-secondary">
-              Desde {CLINIC_INFO.foundedYear}, a Virtuti reúne medicina, saúde
-              mental, reabilitação e odontologia em Taubaté para acompanhar
-              toda a família.
-            </p>
-
-            <p className="text-base leading-relaxed text-ink-secondary">
-              O ambiente foge do clima frio de hospital: salas claras, troca
-              direta entre especialistas e agenda que respeita o seu tempo.
-            </p>
-
-            <div className="grid grid-cols-3 gap-3 pt-2">
-              <div className="card-floating rounded-2xl border border-line-strong bg-elevated p-3.5 sm:p-4">
-                <p className="font-display text-xl sm:text-2xl font-semibold text-accent">
-                  {CLINIC_INFO.foundedYear}
-                </p>
-                <p className="text-xs text-ink-secondary mt-0.5">Em Taubaté</p>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="card-floating relative aspect-square overflow-hidden rounded-2xl border border-line-strong bg-elevated">
+                <img
+                  src="/images/clinic-reception-happy.webp"
+                  alt="Recepção ampla e iluminada com pacientes acolhidos pela equipe"
+                  width={840}
+                  height={630}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
               </div>
-              <div className="card-floating rounded-2xl border border-line-strong bg-elevated p-3.5 sm:p-4">
-                <p className="font-display text-xl sm:text-2xl font-semibold text-accent">
-                  8h–20h
-                </p>
-                <p className="text-xs text-ink-secondary mt-0.5">Seg a Sex</p>
-              </div>
-              <div className="card-floating rounded-2xl border border-line-strong bg-elevated p-3.5 sm:p-4">
-                <p className="font-display text-xl sm:text-2xl font-semibold text-accent">
-                  8 áreas
-                </p>
-                <p className="text-xs text-ink-secondary mt-0.5">Integradas</p>
+
+              <div className="card-floating relative aspect-square overflow-hidden rounded-2xl border border-line-strong bg-elevated">
+                <img
+                  src="/images/hero-clinic-hd.webp"
+                  alt="Atendimento próximo e atencioso em consultório clínico"
+                  width={960}
+                  height={720}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
               </div>
             </div>
           </Reveal>
+
+          <div className="lg:col-span-8 space-y-4">
+            <h2 id="sobre-titulo" className="sr-only">
+              Nossa história e filosofia de atendimento
+            </h2>
+            <ScrollRevealText
+              text={`Desde ${CLINIC_INFO.foundedYear}, reunimos oito especialidades no mesmo endereço em Taubaté para acompanhar cada fase da sua família, da primeira consulta ao retorno, sem pressa.`}
+              className="font-display text-2xl sm:text-3xl lg:text-[2.25rem] font-medium leading-[1.24] tracking-[-0.03em] text-ink"
+            />
+            <p className="text-sm font-medium text-ink-secondary">
+              Salas claras, estacionamento frontal e comunicação direta entre os
+              especialistas da casa.
+            </p>
+          </div>
         </div>
+
+        <Reveal
+          delay={0.08}
+          className="border-t border-line-strong pt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+        >
+          <div className="lg:col-span-8 space-y-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
+              Onze anos de clínica, em números
+            </p>
+
+            <div className="grid grid-cols-3 gap-4 sm:gap-8">
+              <div>
+                <p className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight text-ink">
+                  11+
+                </p>
+                <p className="mt-1 text-xs sm:text-sm text-ink-secondary">
+                  anos de consultório em Taubaté
+                </p>
+              </div>
+              <div>
+                <p className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight text-accent">
+                  8
+                </p>
+                <p className="mt-1 text-xs sm:text-sm text-ink-secondary">
+                  especialidades no mesmo endereço
+                </p>
+              </div>
+              <div>
+                <p className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight text-ink">
+                  {CLINIC_RATING.googleScore} ★
+                </p>
+                <p className="mt-1 text-xs sm:text-sm text-ink-secondary">
+                  em {CLINIC_RATING.googleReviewsCount} avaliações no Google
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4">
+            <div className="card-floating relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-line-strong bg-elevated">
+              <img
+                src="/images/clinic-equipment-tech.webp"
+                alt="Consultório clínico iluminado com equipamentos modernos de diagnóstico"
+                width={800}
+                height={600}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

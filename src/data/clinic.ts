@@ -78,8 +78,8 @@ export const CLINIC_INFO = {
 export const NAV_LINKS = [
   { id: "especialidades", label: "Especialidades" },
   { id: "sobre", label: "A clínica" },
-  { id: "diferenciais", label: "Diferenciais" },
   { id: "equipe", label: "Equipe" },
+  { id: "indicacoes", label: "Indicações" },
   { id: "contato", label: "Contato" },
 ] as const;
 
@@ -470,3 +470,128 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer: "De segunda a sexta, das 8h às 20h. Sábados e domingos não abrimos.",
   },
 ];
+
+export const CLINIC_RATING = {
+  googleScore: "4,6",
+  googleReviewsCount: 284,
+  neurologyScore: "5,0",
+  neurologyReviewsCount: 27,
+  sourceLabel: "Google Maps",
+} as const;
+
+export interface HeroSlide {
+  id: string;
+  label: string;
+  caption: string;
+  image: string;
+  alt: string;
+}
+
+export const HERO_SLIDES: readonly HeroSlide[] = [
+  {
+    id: "consultas",
+    label: "Consultas",
+    caption: "Oito especialidades no mesmo espaço, com tempo para ouvir você.",
+    image: "/images/hero-clinic-hd.webp",
+    alt: "Consulta médica acolhedora em consultório moderno e iluminado",
+  },
+  {
+    id: "neurologia",
+    label: "Neurologia",
+    caption: "Cefaleia, sono, TEA e TDAH para adultos e crianças.",
+    image: "/images/spec-neurologia.webp",
+    alt: "Especialista apresentando exame neurológico em tela digital",
+  },
+  {
+    id: "pediatria",
+    label: "Pediatria",
+    caption: "Saúde infantil e saúde mental infantojuvenil com acolhimento.",
+    image: "/images/spec-pediatria.webp",
+    alt: "Atendimento pediátrico acolhedor com criança e responsável",
+  },
+  {
+    id: "psicologia",
+    label: "Psicologia",
+    caption: "Psicanálise presencial e on-line a partir dos 12 anos.",
+    image: "/images/spec-psicologia.webp",
+    alt: "Sessão de psicologia em sala reservada e acolhedora",
+  },
+  {
+    id: "fisioterapia",
+    label: "Fisioterapia",
+    caption: "Reabilitação física, dor crônica e postura desde 2015.",
+    image: "/images/spec-fisioterapia.webp",
+    alt: "Sessão de fisioterapia e reabilitação física assistida",
+  },
+] as const;
+
+export interface PatientIndication {
+  id: string;
+  area: string;
+  year: string;
+  highlightPrefix: string;
+  quoteHighlight: string;
+  quoteSuffix: string;
+  author: string;
+  source: string;
+  specialistNote: string;
+  image: string;
+  imageAlt: string;
+}
+
+export const PATIENT_INDICATIONS: readonly PatientIndication[] = [
+  {
+    id: "indicacao-natalia",
+    area: "Pediatria e Saúde Mental",
+    year: "Out/2026",
+    highlightPrefix: "Médica muito atenciosa, empática, ",
+    quoteHighlight: "olha o paciente como um todo",
+    quoteSuffix:
+      " e não apenas o problema específico da queixa. Muito cuidadosa com a medicação.",
+    author: "Natália",
+    source: "Avaliação verificada · Doctoralia",
+    specialistNote: "Dra. Jaqueline Macklouf · CRM-SP 110571",
+    image: "/images/spec-pediatria.webp",
+    imageAlt: "Consultório acolhedor de pediatria e saúde mental infantil",
+  },
+  {
+    id: "indicacao-thamiris",
+    area: "Pediatria e Saúde Mental",
+    year: "Out/2026",
+    highlightPrefix: "Atenciosa com a criança. Explicação perfeita. ",
+    quoteHighlight: "Atendimento humanizado, acolhimento e afeto",
+    quoteSuffix: " no atendimento. Segurança e confiança.",
+    author: "Thamiris Campos",
+    source: "Avaliação verificada · Doctoralia",
+    specialistNote: "Dra. Jaqueline Macklouf · CRM-SP 110571",
+    image: "/images/clinic-reception-happy.webp",
+    imageAlt: "Recepção tranquila e iluminada da Clínica Virtuti",
+  },
+  {
+    id: "indicacao-rssa",
+    area: "Pediatria · Acompanhamento",
+    year: "Ago/2026",
+    highlightPrefix: "Atenciosa, com uma sabedoria na escuta e ",
+    quoteHighlight: "clareza nas explicações. Indicaria com certeza.",
+    quoteSuffix: " Estou confiante nesse acompanhamento.",
+    author: "RSSA",
+    source: "Avaliação verificada · Doctoralia",
+    specialistNote: "Dra. Jaqueline Macklouf · CRM-SP 110571",
+    image: "/images/hero-clinic-hd.webp",
+    imageAlt: "Atendimento médico próximo e sem pressa",
+  },
+  {
+    id: "indicacao-google-geral",
+    area: "Clínica Virtuti · Unidade",
+    year: "2026",
+    highlightPrefix: "Clínica Virtuti reúne ",
+    quoteHighlight: "nota 4,6 de 5 em 284 avaliações públicas",
+    quoteSuffix:
+      " no Google em Taubaté, com destaque 5,0/5 para Neurologia na mesma unidade.",
+    author: "Google Maps · Taubaté",
+    source: "Registro público verificável",
+    specialistNote: "Rua Venezuela, 21 · Jardim das Nações",
+    image: "/images/spec-neurologia.webp",
+    imageAlt: "Atendimento de neurologia na Clínica Virtuti",
+  },
+] as const;

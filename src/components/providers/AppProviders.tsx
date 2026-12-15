@@ -64,28 +64,96 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   );
 
   useEffect(() => {
-    const elements = Array.from(document.querySelectorAll("[data-reveal]"));
-    if (elements.length === 0) return;
+    let revealObserver: IntersectionObserver | null = null;
+    let wordObserver: IntersectionObserver | null = null;
+    let wordRaf: number | null = null;
+    let wordScrollHandler: (() => void) | null = null;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      elements.forEach((el) => el.setAttribute("data-reveal", "visible"));
-      return;
-    }
+    const timer = window.setTimeout(() => {
+      const elements = Array.from(document.querySelectorAll("[data-reveal]"));
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.setAttribute("data-reveal", "visible");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.06, rootMargin: "0px 0px -20px 0px" }
-    );
+      if (reduceMotion) {
+        elements.forEach((el) => el.setAttribute("data-reveal", "visible"));
+        return;
+      }
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      if (elements.length > 0) {
+        revealObserver = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.setAttribute("data-reveal", "visible");
+                revealObserver?.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.06, rootMargin: "0px 0px -20px 0px" }
+        );
+
+        elements.forEach((el) => revealObserver?.observe(el));
+      }
+
+      const wordBlock = document.querySelector<HTMLElement>("[data-word-reveal]");
+      if (wordBlock) {
+        const spans = wordBlock.querySelectorAll<HTMLSpanElement>("[data-word]");
+        const total = Math.max(1, spans.length);
+        let isWordVisible = false;
+
+        const updateWordOpacity = () => {
+          wordRaf = null;
+          const rect = wordBlock.getBoundingClientRect();
+          const vh = window.innerHeight || 800;
+          const start = vh * 0.92;
+          const end = vh * 0.34;
+          const raw = (start - rect.top) / Math.max(1, start - end);
+          const progress = Math.max(0.25, Math.min(1, raw));
+
+          spans.forEach((span, idx) => {
+            const threshold = idx / total;
+            const alpha = Math.max(
+              0.56,
+              Math.min(1, (progress - threshold * 0.65) / 0.35)
+            );
+            span.style.opacity = alpha.toFixed(2);
+          });
+        };
+
+        wordScrollHandler = () => {
+          if (!isWordVisible || wordRaf !== null) return;
+          wordRaf = window.requestAnimationFrame(updateWordOpacity);
+        };
+
+        wordObserver = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              isWordVisible = entry.isIntersecting;
+              if (isWordVisible && wordRaf === null) {
+                wordRaf = window.requestAnimationFrame(updateWordOpacity);
+              }
+            }
+          },
+          { threshold: 0, rootMargin: "40px 0px" }
+        );
+
+        wordObserver.observe(wordBlock);
+        window.addEventListener("scroll", wordScrollHandler, { passive: true });
+      }
+    }, 150);
+
+    return () => {
+      window.clearTimeout(timer);
+      revealObserver?.disconnect();
+      wordObserver?.disconnect();
+      if (wordScrollHandler) {
+        window.removeEventListener("scroll", wordScrollHandler);
+      }
+      if (wordRaf !== null) {
+        window.cancelAnimationFrame(wordRaf);
+      }
+    };
   }, []);
 
   const setTheme = useCallback((next: ThemeMode) => {

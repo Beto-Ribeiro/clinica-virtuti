@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import {
   SPECIALTIES,
@@ -102,12 +101,14 @@ export function SpecialtiesSection() {
               className="card-floating group animate-card-in flex flex-col overflow-hidden rounded-[1.25rem] sm:rounded-[1.5rem] border border-line-strong bg-elevated text-left cursor-pointer"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface">
-                <Image
+                <img
                   src={item.image}
                   alt={item.imageAlt}
-                  fill
-                  sizes="(max-width: 640px) 46vw, (max-width: 1024px) 44vw, 270px"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  width={600}
+                  height={450}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <span className="absolute top-2.5 left-2.5 inline-flex items-center rounded-full border border-line-strong bg-[var(--bg-glass-strong)] backdrop-blur-md px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-ink shadow-sm">
                   {item.categoryLabel}

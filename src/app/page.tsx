@@ -1,5 +1,4 @@
 import React from "react";
-import dynamic from "next/dynamic";
 import { Header } from "@/components/layout/Header";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { Footer } from "@/components/layout/Footer";
@@ -8,24 +7,12 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { PhotoMarqueeSection } from "@/components/sections/PhotoMarqueeSection";
 import { SpecialtiesSection } from "@/components/sections/SpecialtiesSection";
 import { AboutSection } from "@/components/sections/AboutSection";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { DifferentialsSection } from "@/components/sections/DifferentialsSection";
 import { TeamSection } from "@/components/sections/TeamSection";
-
-const ExperienceSection = dynamic(() =>
-  import("@/components/sections/ExperienceSection").then(
-    (m) => m.ExperienceSection
-  )
-);
-const DifferentialsSection = dynamic(() =>
-  import("@/components/sections/DifferentialsSection").then(
-    (m) => m.DifferentialsSection
-  )
-);
-const FaqSection = dynamic(() =>
-  import("@/components/sections/FaqSection").then((m) => m.FaqSection)
-);
-const ContactSection = dynamic(() =>
-  import("@/components/sections/ContactSection").then((m) => m.ContactSection)
-);
+import { IndicationsSection } from "@/components/sections/IndicationsSection";
+import { FaqSection } from "@/components/sections/FaqSection";
+import { ContactSection } from "@/components/sections/ContactSection";
 
 export default function HomePage() {
   return (
@@ -40,6 +27,7 @@ export default function HomePage() {
         <ExperienceSection />
         <DifferentialsSection />
         <TeamSection />
+        <IndicationsSection />
         <FaqSection />
         <ContactSection />
       </main>

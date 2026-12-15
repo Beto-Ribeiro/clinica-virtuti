@@ -116,16 +116,31 @@
   contain-intrinsic-size: auto 720px;
 }
 
-/* Scroll reveal */
+/* Scroll reveal cinematográfico leve em GPU */
 [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
+  transform: translate3d(0, 20px, 0) scale(0.985);
   transition:
     opacity var(--duration-editorial) var(--ease-premium),
     transform var(--duration-editorial) var(--ease-premium);
 }
 
 [data-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Destaque progressivo no wordmark do rodapé */
+.footer-wordmark-accent {
+  display: inline-block;
+  opacity: 0.25;
+  transform: translate3d(0, 8px, 0);
+  transition:
+    opacity 850ms var(--ease-premium) 180ms,
+    transform 850ms var(--ease-premium) 180ms;
+}
+
+[data-reveal="visible"] .footer-wordmark-accent {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
@@ -235,7 +250,7 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: virtutiMarquee 38s linear infinite;
+  animation: virtutiMarquee 38s linear 1.5s infinite;
 }
 
 .marquee-wrapper:hover .marquee-track,
@@ -317,6 +332,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .footer-wordmark-accent {
     opacity: 1;
     transform: none;
     transition: none;

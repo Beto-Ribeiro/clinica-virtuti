@@ -1,130 +1,167 @@
-import React from "react";
-import Image from "next/image";
-import { ArrowRight, CalendarCheck2, MessageCircle, ShieldCheck } from "lucide-react";
-import { CLINIC_INFO } from "@/data/clinic";
+"use client";
+
+import React, { useState } from "react";
+import { ArrowRight, Star } from "lucide-react";
+import { CLINIC_RATING, HERO_SLIDES } from "@/data/clinic";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { Button } from "@/components/ui/Button";
 
 export function HeroSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeSlide = HERO_SLIDES[activeIndex] ?? HERO_SLIDES[0];
+
+  const goTo = (index: number) => {
+    const nextIndex = (index + HERO_SLIDES.length) % HERO_SLIDES.length;
+    setActiveIndex(nextIndex);
+  };
+
   return (
     <section
       id="inicio"
       aria-labelledby="hero-titulo"
-      className="hero-surface relative overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20 border-b border-line-strong surface-transition"
+      className="bg-canvas px-3 sm:px-6 pt-3 pb-6 sm:pt-4 sm:pb-8 surface-transition"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-10%] h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,var(--accent-soft)_0%,transparent_70%)] opacity-90"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-[-8%] h-[340px] w-[340px] rounded-full bg-[radial-gradient(circle,var(--accent-warm-soft)_0%,transparent_70%)] opacity-85"
-      />
-
-      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-5 sm:space-y-6">
-            <h1
-              id="hero-titulo"
-              className="font-display text-[2.45rem] sm:text-5xl lg:text-[3.7rem] font-semibold leading-[1.04] tracking-[-0.04em] text-ink"
-            >
-              Cuidado médico completo,{" "}
-              <span className="text-accent">no seu tempo.</span>
-            </h1>
-
-            <p className="max-w-lg text-base sm:text-[1.125rem] leading-relaxed text-ink-secondary">
-              Oito especialidades no mesmo endereço em Taubaté, com atenção de
-              verdade para adultos, crianças e idosos.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
-              <Button
-                href={buildWhatsAppUrl()}
-                variant="primary"
-                external
-                fullWidthMobile
-                className="min-h-[54px] px-7 py-3.5 text-[0.975rem] font-semibold shadow-[var(--shadow-cta)]"
-              >
-                <MessageCircle size={18} aria-hidden="true" />
-                <span>Agendar pelo WhatsApp</span>
-              </Button>
-
-              <Button
-                href="#especialidades"
-                variant="secondary"
-                fullWidthMobile
-                className="min-h-[54px] px-6 py-3.5 text-[0.975rem] font-semibold border-ink/25"
-              >
-                <span>Ver especialidades</span>
-                <ArrowRight size={17} aria-hidden="true" />
-              </Button>
-            </div>
-
-            <ul className="grid grid-cols-3 gap-2.5 sm:gap-4 pt-2">
-              <li className="rounded-2xl border border-line-strong bg-elevated px-3.5 py-3 shadow-[var(--shadow-card)]">
-                <p className="font-display text-xl sm:text-2xl font-semibold text-accent">
-                  {CLINIC_INFO.foundedYear}
-                </p>
-                <p className="text-xs font-medium text-ink-secondary mt-0.5">
-                  Em atividade
-                </p>
-              </li>
-              <li className="rounded-2xl border border-line-strong bg-elevated px-3.5 py-3 shadow-[var(--shadow-card)]">
-                <p className="font-display text-xl sm:text-2xl font-semibold text-accent">
-                  8h–20h
-                </p>
-                <p className="text-xs font-medium text-ink-secondary mt-0.5">
-                  Seg a Sex
-                </p>
-              </li>
-              <li className="rounded-2xl border border-line-strong bg-elevated px-3.5 py-3 shadow-[var(--shadow-card)]">
-                <p className="font-display text-xl sm:text-2xl font-semibold text-accent">
-                  8 áreas
-                </p>
-                <p className="text-xs font-medium text-ink-secondary mt-0.5">
-                  No mesmo lugar
-                </p>
-              </li>
-            </ul>
+      <div className="mx-auto max-w-6xl rounded-[1.75rem] sm:rounded-[2.25rem] overflow-hidden bg-[#071A15] text-white shadow-[0_28px_72px_-16px_rgba(8,31,25,0.34)] border border-white/10">
+        <div className="hero-sheen relative min-h-[480px] sm:min-h-[540px] lg:min-h-[580px] flex flex-col justify-between">
+          <div className="absolute inset-0">
+            <img
+              key={activeIndex === 0 ? "initial-hero" : activeSlide.id}
+              src={activeSlide.image}
+              alt={activeSlide.alt}
+              width={960}
+              height={720}
+              loading={activeIndex === 0 ? "eager" : "lazy"}
+              fetchPriority={activeIndex === 0 ? "high" : "auto"}
+              decoding="async"
+              className={`absolute inset-0 h-full w-full object-cover object-center ${
+                activeIndex === 0 ? "" : "animate-fade-in"
+              }`}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(5,22,17,0.94) 0%, rgba(5,22,17,0.70) 55%, rgba(5,22,17,0.28) 100%), linear-gradient(0deg, rgba(5,22,17,0.84) 0%, transparent 45%, rgba(5,22,17,0.28) 100%)",
+              }}
+            />
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="relative rounded-[2rem] bg-[#0B261F] p-2 sm:p-2.5 ring-1 ring-white/15 shadow-[0_28px_64px_-16px_rgba(8,31,25,0.38)]">
-              <div className="hero-sheen relative aspect-[4/3] w-full overflow-hidden rounded-[1.55rem] bg-[#0B261F]">
-                <Image
-                  src="/images/hero-clinic-hd.webp"
-                  alt="Médica em consulta acolhedora com paciente sorrindo em consultório moderno e iluminado"
-                  fill
-                  priority
-                  fetchPriority="high"
-                  sizes="(max-width: 1024px) 100vw, 560px"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#051712]/80 via-[#051712]/15 to-[#051712]/25" />
+          <div className="relative z-10 flex-1 flex flex-col justify-between p-6 sm:p-10 lg:p-14 gap-8">
+            <div className="max-w-xl space-y-5 pt-2 sm:pt-6">
+              <h1
+                id="hero-titulo"
+                className="font-display text-[2.25rem] sm:text-5xl lg:text-[3.7rem] font-semibold leading-[1.04] tracking-[-0.04em] text-white"
+              >
+                Cuidado médico completo,{" "}
+                <span className="text-[#7BE0C3]">do começo ao fim.</span>
+              </h1>
 
-                <div className="float-gentle absolute top-3.5 left-3.5 sm:top-5 sm:left-5 inline-flex items-center gap-2 rounded-full border border-white/30 bg-[var(--bg-glass-strong)] backdrop-blur-md px-3.5 py-1.5 text-xs font-semibold text-ink shadow-[var(--shadow-card)]">
-                  <ShieldCheck size={15} className="text-accent shrink-0" aria-hidden="true" />
-                  <span>Atendimento humanizado</span>
-                </div>
+              <p className="max-w-md text-sm sm:text-base lg:text-[1.0625rem] leading-relaxed text-white/85">
+                Oito especialidades no mesmo espaço em Taubaté, com hora marcada
+                e sem pressa.
+              </p>
 
-                <div className="float-gentle-delayed absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-5 sm:left-5 sm:right-auto sm:max-w-[350px] rounded-2xl border border-white/30 bg-[var(--bg-glass-strong)] backdrop-blur-lg p-3 sm:p-3.5 shadow-[var(--shadow-float)] flex items-center gap-3">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-fg shadow-sm">
-                    <CalendarCheck2 size={18} aria-hidden="true" />
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group btn-shine inline-flex min-h-[54px] items-center gap-3.5 rounded-full bg-white pl-6 pr-2 py-2 text-sm sm:text-[0.95rem] font-semibold text-[#071A15] hover:bg-[#EAF6F1] shadow-[0_14px_34px_-8px_rgba(0,0,0,0.45)] transition-all"
+                >
+                  <span>Agendar consulta</span>
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white">
+                    <ArrowRight
+                      size={17}
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:translate-x-0.5"
+                    />
                   </span>
-                  <div className="min-w-0">
-                    <p className="text-xs sm:text-sm font-semibold text-ink leading-tight">
-                      Consultas sem burocracia
-                    </p>
-                    <p className="text-[11px] sm:text-xs text-ink-secondary mt-0.5 leading-snug">
-                      Horários confirmados pelo WhatsApp
-                    </p>
-                  </div>
-                </div>
+                </a>
+
+                <a
+                  href="#especialidades"
+                  className="inline-flex min-h-[54px] items-center gap-2 rounded-full border border-white/25 bg-[#051611]/55 px-5 py-3 text-sm font-semibold text-white hover:bg-[#051611]/80 transition-colors"
+                >
+                  <span>Ver especialidades</span>
+                </a>
               </div>
             </div>
-            <p className="mt-2.5 text-right text-[11px] text-ink-muted">
-              Imagem ilustrativa do conceito de atendimento.
-            </p>
+
+            <div className="flex flex-col items-start sm:items-end gap-3 self-stretch">
+              <p
+                key={activeSlide.caption}
+                className="text-xs sm:text-[13px] text-white/85 sm:text-right max-w-xs animate-fade-in"
+              >
+                {activeSlide.caption}
+              </p>
+
+              <div
+                role="tablist"
+                aria-label="Destaques da Clínica Virtuti"
+                className="inline-flex flex-wrap items-center gap-1 rounded-full border border-white/15 bg-[#051611]/72 p-1.5"
+              >
+                {HERO_SLIDES.map((slide, idx) => {
+                  const active = idx === activeIndex;
+                  return (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => goTo(idx)}
+                      className={`min-h-[36px] rounded-full px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer ${
+                        active
+                          ? "bg-white text-[#071A15] font-semibold shadow-sm"
+                          : "text-white/80 hover:text-white hover:bg-white/10"
+                      }`}
+                    >
+                      {slide.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <div className="relative z-10 border-t border-white/15 bg-[#051611]/80 px-6 sm:px-10 lg:px-14 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-white/80">
+            <a
+              href="#indicacoes"
+              className="inline-flex items-center gap-1.5 font-medium text-white hover:text-[#7BE0C3] transition-colors"
+            >
+              <Star
+                size={13}
+                className="fill-[#7BE0C3] text-[#7BE0C3] shrink-0"
+                aria-hidden="true"
+              />
+              <span>
+                {CLINIC_RATING.googleScore} no {CLINIC_RATING.sourceLabel} ·{" "}
+                {CLINIC_RATING.googleReviewsCount} avaliações
+              </span>
+            </a>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => goTo(activeIndex - 1)}
+                className="inline-flex min-h-[36px] items-center px-2 text-xs font-medium text-white/80 hover:text-white transition-colors cursor-pointer"
+              >
+                Anterior
+              </button>
+              <span className="font-mono text-[11px] font-semibold tracking-wider text-white">
+                0{activeIndex + 1} / 0{HERO_SLIDES.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => goTo(activeIndex + 1)}
+                className="inline-flex min-h-[36px] items-center px-2 text-xs font-medium text-white/80 hover:text-white transition-colors cursor-pointer"
+              >
+                Próximo
+              </button>
+            </div>
+
+            <span className="hidden sm:inline text-white/75">
+              Seg a Sex · 8h às 20h · Desde 2015
+            </span>
           </div>
         </div>
       </div>

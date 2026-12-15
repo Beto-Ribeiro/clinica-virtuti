@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import { Sparkles } from "lucide-react";
 import { GALLERY_MARQUEE_ITEMS } from "@/data/clinic";
 
@@ -24,12 +23,14 @@ function MarqueeCard({
           : "w-[178px] sm:w-[214px]"
       }`}
     >
-      <Image
+      <img
         src={image}
         alt={decorative ? "" : alt}
-        fill
-        sizes="(max-width: 640px) 240px, 280px"
-        className="object-cover transition-transform duration-500 group-hover:scale-105"
+        width={600}
+        height={450}
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
       <span className="absolute bottom-3 left-3 inline-flex items-center rounded-full border border-white/25 bg-black/55 backdrop-blur-md px-2.5 py-1 text-[11px] font-semibold text-white">

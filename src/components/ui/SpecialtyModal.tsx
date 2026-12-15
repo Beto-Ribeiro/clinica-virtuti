@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import Image from "next/image";
 import { Check, MessageCircle, Users, X } from "lucide-react";
 import type { SpecialtyItem } from "@/data/clinic";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -57,12 +56,14 @@ export function SpecialtyModal({ specialty, onClose }: SpecialtyModalProps) {
 
       <div className="relative z-10 w-full sm:max-w-xl max-h-[88dvh] overflow-y-auto rounded-t-[1.75rem] sm:rounded-[1.75rem] border border-line-strong bg-elevated text-ink shadow-[var(--shadow-modal)] animate-sheet-in pb-[env(safe-area-inset-bottom)]">
         <div className="relative h-36 sm:h-52 w-full overflow-hidden bg-surface">
-          <Image
+          <img
             src={specialty.image}
             alt={specialty.imageAlt}
-            fill
-            sizes="(max-width: 640px) 100vw, 576px"
-            className="object-cover"
+            width={600}
+            height={450}
+            loading="eager"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25" />
           <button

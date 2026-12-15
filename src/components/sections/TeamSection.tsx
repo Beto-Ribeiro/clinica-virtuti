@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import { MessageCircle } from "lucide-react";
 import { SPECIALISTS } from "@/data/clinic";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -36,12 +35,14 @@ export function TeamSection() {
             <Reveal key={member.id} delay={idx * 0.04}>
               <article className="card-floating h-full rounded-[1.5rem] border border-line-strong bg-elevated p-4 sm:p-5 flex items-start gap-4 sm:gap-5">
                 <div className="relative h-28 w-24 sm:h-32 sm:w-28 shrink-0 overflow-hidden rounded-2xl border border-line-strong bg-surface">
-                  <Image
+                  <img
                     src={member.photo}
                     alt={member.photoAlt}
-                    fill
-                    sizes="(max-width: 640px) 96px, 112px"
-                    className="object-cover object-top"
+                    width={360}
+                    height={360}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover object-top"
                   />
                 </div>
 

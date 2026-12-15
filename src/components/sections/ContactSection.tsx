@@ -202,28 +202,6 @@ export function ContactSection() {
             </div>
           </Reveal>
         </div>
-
-        <Reveal delay={0.14}>
-          <div className="mt-8 sm:mt-10 rounded-[1.5rem] border border-line-strong bg-elevated p-5 sm:p-7 shadow-[var(--shadow-card)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">
-                Atendimento direto · {CLINIC_INFO.addressCity}
-              </p>
-              <p className="font-display text-lg sm:text-xl font-semibold text-ink">
-                Prefere verificar horários agora com nossa recepção?
-              </p>
-            </div>
-            <a
-              href={buildWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-shine inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-fg hover:bg-accent-hover shadow-[var(--shadow-cta)] transition-colors"
-            >
-              <MessageCircle size={17} aria-hidden="true" />
-              <span>Falar pelo WhatsApp</span>
-            </a>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

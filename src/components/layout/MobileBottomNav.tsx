@@ -22,6 +22,7 @@ export function MobileBottomNav() {
       "experiencia",
       "diferenciais",
       "equipe",
+      "indicacoes",
       "duvidas",
       "contato",
     ],
@@ -40,7 +41,7 @@ export function MobileBottomNav() {
     ) {
       return "especialidades";
     }
-    if (rawActive === "equipe") return "equipe";
+    if (rawActive === "equipe" || rawActive === "indicacoes") return "equipe";
     return "contato";
   }, [rawActive]);
 
